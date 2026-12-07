@@ -1,1 +1,3 @@
-
+local Objects = {
+  "https://"
+}
