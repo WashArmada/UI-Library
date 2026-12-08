@@ -7,5 +7,6 @@
 --
 ------/=\/=\/=\/=\/=\/=\/=\/=\/=\/=\/=\/=\---------------
 
+task.wait(1)
 local args = loadstring(game:HttpGet("https://raw.githubusercontent.com/WashArmada/UI-Library/refs/heads/main/Core/Args.lua"))()
 local funcs = loadstring(game:HttpGet("https://raw.githubusercontent.com/WashArmada/UI-Library/refs/heads/main/Core/Functions.lua"))()
