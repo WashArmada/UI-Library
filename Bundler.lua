@@ -1,0 +1,8 @@
+------/=\/=\/=\/=\/=\/=\/=\/=\/=\/=\/=\/=\---------------
+-- File: Bundler.lua
+-- Copyright License: Aequalis Team®, All Rights Reserved.
+-- Usage: This bundles the functions and args for the UI Lib.
+-- Last Updated: 08/12/26 (European Time)
+--
+--
+------/=\/=\/=\/=\/=\/=\/=\/=\/=\/=\/=\/=\---------------
