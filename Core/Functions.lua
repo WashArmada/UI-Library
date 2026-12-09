@@ -140,34 +140,44 @@ end
 
 local function MakeDraggable(frame)
 	local dragging = false
+	local dragInput = nil
 	local dragStart = nil
 	local startPos = nil
 
+	local function stopDragging(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1
+			or input.UserInputType == Enum.UserInputType.Touch then
+			dragging = false
+			dragInput = nil
+		end
+	end
+
 	frame.InputBegan:Connect(function(input)
-		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		if input.UserInputType == Enum.UserInputType.MouseButton1
+			or input.UserInputType == Enum.UserInputType.Touch then
 			dragging = true
+			dragInput = input
 			dragStart = input.Position
 			startPos = frame.Position
-			input.Changed:Connect(function()
-				if input.UserInputState == Enum.UserInputState.End then
-					dragging = false
-				end
-			end)
 		end
 	end)
 
 	UserInputService.InputChanged:Connect(function(input)
-		if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+		if not dragging then
+			return
+		end
+		local isMouseMove = input.UserInputType == Enum.UserInputType.MouseMovement
+		local isActiveTouch = dragInput and input == dragInput
+		if isMouseMove or isActiveTouch then
 			local delta = input.Position - dragStart
-			local targetPos = UDim2.new(
-				startPos.X.Scale,
-				startPos.X.Offset + delta.X,
-				startPos.Y.Scale,
-				startPos.Y.Offset + delta.Y
+			frame.Position = UDim2.new(
+				startPos.X.Scale, startPos.X.Offset + delta.X,
+				startPos.Y.Scale, startPos.Y.Offset + delta.Y
 			)
-			TweenService:Create(frame, TweenInfo.new(0.25), { Position = targetPos }):Play()
 		end
 	end)
+
+	UserInputService.InputEnded:Connect(stopDragging)
 end
 
 function Library:Window(options)
@@ -182,6 +192,19 @@ function Library:Window(options)
 
 	local RawAccent = (typeof(ThemeArg) == "Color3" and ThemeArg) or Themes[ThemeArg] or Themes.Plasma
 	local Palette = BuildPalette(RawAccent)
+
+	-- Compatibility names used by the existing controls, all derived from the selected theme.
+	local Theme = {
+		Accent = Palette.Accent,
+		Secondary = Palette.InputBg,
+		Element = Palette.ElementBg,
+		Hover = Palette.ElementHover,
+		Stroke = Palette.Border,
+		Main = Palette.MainBg,
+		Sidebar = Palette.SideBarBg,
+		Text = Palette.TextPrimary,
+		MutedText = Palette.TextSecondary,
+	}
 	local ThemeBindings = {}
 
 	local function BindTheme(instance, property, shadeKey)
@@ -1545,7 +1568,11 @@ ListLayout.Padding = UDim.new(0, 4)
 ListLayout.SortOrder = Enum.SortOrder.LayoutOrder
 local opened = false
 local function ToggleDropdown(forceState)
-opened = forceState ~= nil and forceState or not opened
+if forceState ~= nil then
+opened = forceState
+else
+opened = not opened
+end
 local expandedHeight = baseHeight + (#Items * 26) + 8
 TweenService:Create(Holder, TweenInfo.new(0.2, Enum.EasingStyle.Quint), {
 Size = UDim2.new(1, 0, 0, opened and expandedHeight or baseHeight)
