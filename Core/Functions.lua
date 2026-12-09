@@ -228,6 +228,9 @@ function Library:Window(options)
     MainCanvas.Size = UDim2.new(0, 514, 0, 339)
     BindTheme(MainCanvas, "BackgroundColor3", "MainBg")
 
+    local MainScale = Instance.new("UIScale", MainCanvas)
+    MainScale.Scale = 1
+
     local MainCorner = Instance.new("UICorner", MainCanvas)
 
     local MainStroke = Instance.new("UIStroke", MainCanvas)
@@ -507,6 +510,8 @@ function Library:Window(options)
     ReopenButton.Visible = false
     ReopenButton.ZIndex = 50
     ReopenButton.Parent = ScreenGui
+    local ReopenScale = Instance.new("UIScale", ReopenButton)
+    ReopenScale.Scale = 1
     local ReopenCorner = Instance.new("UICorner", ReopenButton)
     ReopenCorner.CornerRadius = UDim.new(0, 8)
     local ReopenStroke = Instance.new("UIStroke", ReopenButton)
@@ -1229,10 +1234,35 @@ function Library:Window(options)
     MakeDraggable(MainCanvas)
 
     local minimized = false
+    local windowAnimating = false
+    local WindowTweenInfo = TweenInfo.new(0.3, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
+
     local function SetMinimized(hidden)
+        if minimized == hidden or windowAnimating then
+            return
+        end
         minimized = hidden
-        MainCanvas.Visible = not hidden
-        ReopenButton.Visible = hidden
+        windowAnimating = true
+        if hidden then
+            local outTween = TweenService:Create(MainScale, TweenInfo.new(0.18, Enum.EasingStyle.Quint, Enum.EasingDirection.In), { Scale = 0.85 })
+            outTween:Play()
+            outTween.Completed:Wait()
+            MainCanvas.Visible = false
+            MainScale.Scale = 1
+            ReopenScale.Scale = 0.4
+            ReopenButton.Visible = true
+            TweenService:Create(ReopenScale, WindowTweenInfo, { Scale = 1 }):Play()
+        else
+            local outTween = TweenService:Create(ReopenScale, TweenInfo.new(0.12, Enum.EasingStyle.Quint, Enum.EasingDirection.In), { Scale = 0.4 })
+            outTween:Play()
+            outTween.Completed:Wait()
+            ReopenButton.Visible = false
+            ReopenScale.Scale = 1
+            MainScale.Scale = 0.85
+            MainCanvas.Visible = true
+            TweenService:Create(MainScale, WindowTweenInfo, { Scale = 1 }):Play()
+        end
+        windowAnimating = false
     end
 
     MinimizeButton.MouseButton1Click:Connect(function()
@@ -1269,11 +1299,21 @@ function Library:Window(options)
 
         if not FirstTabCreated then
             FirstTabCreated = true
+            TabButton.BackgroundColor3 = Theme.Accent
+            TabButton.Icon.ImageColor3 = Color3.fromRGB(20, 20, 20)
             TabPageLayout:JumpTo(TabPage)
         end
 
         TabButton.MouseButton1Click:Connect(function()
             TabPageLayout:JumpTo(TabPage)
+            for _, other in ipairs(SideBarButtons:GetChildren()) do
+                if other:IsA("TextButton") and other ~= TabButton then
+                    TweenService:Create(other, TweenInfo.new(0.2), { BackgroundColor3 = Color3.fromRGB(43, 43, 43) }):Play()
+                    TweenService:Create(other.Icon, TweenInfo.new(0.2), { ImageColor3 = Color3.fromRGB(255, 255, 255) }):Play()
+                end
+            end
+            TweenService:Create(TabButton, TweenInfo.new(0.25, Enum.EasingStyle.Quint), { BackgroundColor3 = Theme.Accent }):Play()
+            TweenService:Create(TabButton.Icon, TweenInfo.new(0.25), { ImageColor3 = Color3.fromRGB(20, 20, 20) }):Play()
         end)
 
         local TabObj = {}
@@ -1395,6 +1435,8 @@ function Library:Window(options)
             Icon.Position = UDim2.new(1, -12, 0.5, 0)
             Icon.ScaleType = Enum.ScaleType.Fit
             Icon.Size = UDim2.new(0, 18, 0, 18)
+            local PressScale = Instance.new("UIScale", Holder)
+            PressScale.Scale = 1
             local Interact = Instance.new("TextButton", Holder)
             Interact.Name = "Interact"
             Interact.BackgroundTransparency = 1
@@ -1402,6 +1444,10 @@ function Library:Window(options)
             Interact.Text = ""
             Interact.ZIndex = 5
             Interact.MouseButton1Click:Connect(function()
+                TweenService:Create(PressScale, TweenInfo.new(0.07, Enum.EasingStyle.Quint, Enum.EasingDirection.In), { Scale = 0.96 }):Play()
+                task.delay(0.07, function()
+                    TweenService:Create(PressScale, TweenInfo.new(0.18, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+                end)
                 TweenService:Create(Holder, TweenInfo.new(0.1), { BackgroundColor3 = Theme.Hover }):Play()
                 task.delay(0.1, function()
                     TweenService:Create(Holder, TweenInfo.new(0.15), { BackgroundColor3 = Theme.Element }):Play()
