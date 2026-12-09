@@ -436,7 +436,7 @@ function Library:Window(options)
 	SideBarButtonTemplate.Selectable = false
 	SideBarButtonTemplate.Size = UDim2.new(0, 30, 0, 30)
 	SideBarButtonTemplate.TextTransparency = 1
-	SideBarButtonTemplate.BackgroundColor = Color3.fromRGB(255, 255, 255)
+	SideBarButtonTemplate.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	local SideBarBtnCorner = Instance.new("UICorner", SideBarButtonTemplate)
 	SideBarBtnCorner.CornerRadius = UDim.new(0, 5)
 	local SideBarBtnLabel = Instance.new("TextLabel", SideBarButtonTemplate)
