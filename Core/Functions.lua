@@ -45,7 +45,7 @@ end
 function Library:Window(options)
 	options = options or {}
 	local TitleText = GetOpt(options, { "title", "Title", "Name" }, "<b>Shell</b> <font color='rgb(95, 95, 95)'>  by The Aequalis Team</font>")
-	local SideNameText = GetOpt(options, { "hubName", "HubName", "subtitle", "Subtitle" }, "Cat Hub")
+	local HubNameStr = GetOpt(options, { "hubName", "HubName", "subtitle", "Subtitle" }, "Cat Hub")
 	local FooterText = GetOpt(options, { "footer", "Footer" }, "add @hashsotuff on Discord for support")
 	local BuildText = GetOpt(options, { "build", "Build" }, "Public")
 	local VersionText = GetOpt(options, { "version", "Version" }, "4.25.1")
@@ -238,7 +238,7 @@ function Library:Window(options)
 	SideNameText.Position = UDim2.new(0, 55, 0, 12)
 	SideNameText.RichText = true
 	SideNameText.Size = UDim2.new(0, 86, 0, 30)
-	SideNameText.Text = SideNameText
+		SideNameText.Text = HubNameStr
 	SideNameText.TextColor3 = Color3.fromRGB(255, 255, 255)
 	SideNameText.TextSize = 14
 	SideNameText.TextXAlignment = Enum.TextXAlignment.Left
