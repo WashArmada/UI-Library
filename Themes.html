@@ -1,1 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shell UI — Theme Showcase</title>
+  <style>
+    :root {
+      --bg: #0e1015;
+      --surface: #161922;
+      --surface-hover: #1e222e;
+      --border: #262b38;
+      --text: #f0f2f8;
+      --muted: #8b93a7;
+      --accent: rgb(86, 0, 250);
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .title-group h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .title-group p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+    }
+
+    .controls {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"] {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      width: 260px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    /* Live Shell UI Preview */
+    .preview-wrapper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 850px) {
+      .preview-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .preview-info h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .preview-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .preview-info p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .code-snippets {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .snippet-btn {
+      background: #0e1015;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.55rem 0.85rem;
+      border-radius: 6px;
+      font-family: "Fira Code", monospace;
+      font-size: 0.82rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: border-color 0.15s;
+    }
+
+    .snippet-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .snippet-btn span.copy-tag {
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    /* Mockup Window */
+    .shell-mockup {
+      background: #12141a;
+      border: 1px solid #252936;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .shell-topbar {
+      background: #171a22;
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #222633;
+    }
+
+    .shell-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .shell-badge {
+      background: var(--accent);
+      color: var(--accent-contrast, #fff);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+    }
+
+    .shell-body {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .shell-row {
+      background: #181b24;
+      padding: 0.65rem 0.85rem;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+
+    .shell-toggle {
+      width: 36px;
+      height: 20px;
+      background: var(--accent);
+      border-radius: 999px;
+      position: relative;
+    }
+
+    .shell-toggle::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent-contrast, #fff);
+      top: 3px;
+      right: 3px;
+    }
+
+    .shell-slider-track {
+      width: 120px;
+      height: 6px;
+      background: #262b38;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .shell-slider-fill {
+      width: 68%;
+      height: 100%;
+      background: var(--accent);
+    }
+
+    .shell-btn-demo {
+      background: var(--accent);
+      color: var(--accent-contrast, #fff);
+      border: none;
+      padding: 0.55rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #424a61;
+    }
+
+    .card.active {
+      border: 2px solid var(--accent);
+    }
+
+    .swatch {
+      height: 84px;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 0.5rem;
+    }
+
+    .hex-pill {
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      font-family: monospace;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.45rem;
+      border-radius: 4px;
+    }
+
+    .card-info {
+      padding: 0.85rem;
+    }
+
+    .theme-name {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .rgb-text {
+      color: var(--muted);
+      font-family: monospace;
+      font-size: 0.8rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #1f2430;
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 0.75rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>Shell UI — Themes</h1>
+        <p id="themeCount">Showing all 90 available themes. Click any swatch to preview & copy.</p>
+      </div>
+      <div class="controls">
+        <input type="text" id="searchInput" placeholder="Search theme name (e.g. Indigo, Neon)..." />
+      </div>
+    </header>
+
+    <!-- Interactive Preview -->
+    <section class="preview-wrapper">
+      <div class="preview-info">
+        <h2><span class="preview-dot"></span> <span id="selectedName">Indigo</span></h2>
+        <p>Click any snippet below to copy it directly to your clipboard.</p>
+        <div class="code-snippets">
+          <button class="snippet-btn" id="copyNameBtn">
+            <span id="snippetName">"Indigo"</span>
+            <span class="copy-tag">Copy Name</span>
+          </button>
+          <button class="snippet-btn" id="copyLuaBtn">
+            <span id="snippetLua">Color3.fromRGB(86, 0, 250)</span>
+            <span class="copy-tag">Copy Color3</span>
+          </button>
+          <button class="snippet-btn" id="copyHexBtn">
+            <span id="snippetHex">#5600FA</span>
+            <span class="copy-tag">Copy HEX</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="shell-mockup">
+        <div class="shell-topbar">
+          <div class="shell-title">
+            Shell UI <span class="shell-badge" id="mockupBadge">Indigo</span>
+          </div>
+          <span style="color: #6c7489; font-size: 0.8rem;">v1.0</span>
+        </div>
+        <div class="shell-body">
+          <div class="shell-row">
+            <span>Auto Farm</span>
+            <div class="shell-toggle"></div>
+          </div>
+          <div class="shell-row">
+            <span>WalkSpeed</span>
+            <div class="shell-slider-track">
+              <div class="shell-slider-fill"></div>
+            </div>
+          </div>
+          <div class="shell-btn-demo">Execute Action</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Theme Grid -->
+    <main class="grid" id="themeGrid"></main>
+  </div>
+
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <script>
+    const Themes = {
+      Charcoal:,
+      Amber:,
+      Ice:,
+      Indigo:,
+      Sunny:,
+      GrannyApple:,
+      Obsidian:,
+      Midnight:,
+      Titanium:,
+      Steel:,
+      Arctic:,
+      Glacier:,
+      Azure:,
+      Cobalt:,
+      Sapphire:,
+      Royal:,
+      Amethyst:,
+      Lavender:,
+      Orchid:,
+      Mauve:,
+      Rose:,
+      Blush:,
+      Coral:,
+      Terracotta:,
+      Copper:,
+      Bronze:,
+      Champagne:,
+      Sandstone:,
+      Mocha:,
+      Espresso:,
+Walnut:,
+Olive:,
+Matcha:,
+Sage:,
+Emerald:,
+Jade:,
+Teal:,
+Aquamarine:,
+Forest:,
+Pine:,
+Moss:,
+Citrus:,
+Marigold:,
+Saffron:,
+Tangerine:,
+Papaya:,
+Salmon:,
+Crimson:,
+Burgundy:,
+Garnet:,
+Fuchsia:,
+Neon:,
+Cyber:,
+Electric:,
+Plasma:,
+Laser:,
+TitaniumBlue:,
+Denim:,
+Slate:,
+Graphite:,
+Concrete:,
+Pearl:,
+Ivory:,
+Porcelain:,
+Onyx:,
+Shadow:,
+Storm:,
+Dusk:,
+Twilight:,
+Horizon:,
+Coastal:,
+Lagoon:,
+Atlantis:,
+Vintage:,
+Desert:,
+Canyon:,
+Redwood:,
+Carbon:,
+Mercury:,
+TitaniumWhite:,
+Celestial:,
+Cosmos:,
+Nebula:,
+Aurora:,
+Sterling:,
+Pistachio:,
+Eucalyptus:,
+LagoonBlue:,
+ArcticBlue:,
+Sunset:,
+Ember:,
+Honey:,
+Vanilla:,
+Driftwood: [155, 140, 120]
+};
+const grid = document.getElementById("themeGrid");
+const searchInput = document.getElementById("searchInput");
+const themeCount = document.getElementById("themeCount");
+const toast = document.getElementById("toast");
+let activeTheme = "Indigo";
+function rgbToHex(r, g, b) {
+return "#" + [r, g, b].map(x => x.toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+function getContrastColor(r, g, b) {
+const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+return luminance > 0.6 ? "#111318" : "#FFFFFF";
+}
+function showToast(message) {
+toast.textContent = message;
+toast.classList.add("show");
+clearTimeout(window.toastTimeout);
+window.toastTimeout = setTimeout(() => toast.classList.remove("show"), 2000);
+}
+function copyText(text, label) {
+navigator.clipboard.writeText(text);
+showToast(Copied ${label}: ${text});
+}
+function selectTheme(name) {
+activeTheme = name;
+const [r, g, b] = Themes[name];
+const rgbStr = rgb(${r}, ${g}, ${b});
+const luaStr = Color3.fromRGB(${r}, ${g}, ${b});
+const hexStr = rgbToHex(r, g, b);
+const contrast = getContrastColor(r, g, b);
+document.documentElement.style.setProperty("--accent", rgbStr);
+document.documentElement.style.setProperty("--accent-contrast", contrast);
+document.getElementById("selectedName").textContent = name;
+document.getElementById("mockupBadge").textContent = name;
+document.getElementById("snippetName").textContent = "${name}";
+document.getElementById("snippetLua").textContent = luaStr;
+document.getElementById("snippetHex").textContent = hexStr;
+document.querySelectorAll(".card").forEach(card => {
+card.classList.toggle("active", card.dataset.theme === name);
+});
+}
+function renderGrid(filter = "") {
+grid.innerHTML = "";
+const entries = Object.entries(Themes).filter(([name]) =>
+name.toLowerCase().includes(filter.toLowerCase())
+);
+themeCount.textContent = Showing ${entries.length} of ${Object.keys(Themes).length} themes. Click any swatch to preview & copy.;
+entries.forEach(([name, [r, g, b]]) => {
+const hex = rgbToHex(r, g, b);
+const card = document.createElement("div");
+card.className = "card" + (name === activeTheme ? " active" : "");
+card.dataset.theme = name;
+card.innerHTML = <div class="swatch" style="background-color: rgb(${r}, ${g}, ${b});"> <span class="hex-pill">${hex}</span> </div> <div class="card-info"> <div class="theme-name">${name}</div> <div class="rgb-text">RGB(${r}, ${g}, ${b})</div> </div>;
+card.addEventListener("click", () => {
+selectTheme(name);
+copyText(name, "theme name");
+});
+grid.appendChild(card);
+});
+}
+document.getElementById("copyNameBtn").addEventListener("click", () => {
+copyText("${activeTheme}", "theme string");
+});
+document.getElementById("copyLuaBtn").addEventListener("click", () => {
+const [r, g, b] = Themes[activeTheme];
+copyText(Color3.fromRGB(${r}, ${g}, ${b}), "Color3");
+});
+document.getElementById("copyHexBtn").addEventListener("click", () => {
+const [r, g, b] = Themes[activeTheme];
+copyText(rgbToHex(r, g, b), "HEX");
+});
+searchInput.addEventListener("input", (e) => renderGrid(e.target.value));
+renderGrid();
+selectTheme("Indigo");
