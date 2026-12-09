@@ -1,153 +1,59 @@
-local CoreGui = game:GetService("CoreGui")
+local Library = {}
+
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
+local CoreGui = game:GetService("CoreGui")
 
 local LocalPlayer = Players.LocalPlayer
 
-local Library = {}
-Library.__index = Library
-
 local Themes = {
-	Charcoal = Color3.fromRGB(30, 30, 30),
-	Amber = Color3.fromRGB(255, 175, 0),
-	Ice = Color3.fromRGB(135, 196, 247),
-	Indigo = Color3.fromRGB(86, 0, 250),
-	Sunny = Color3.fromRGB(237, 255, 0),
-	GrannyApple = Color3.fromRGB(191, 255, 0),
-	Obsidian = Color3.fromRGB(20, 22, 28),
-	Midnight = Color3.fromRGB(25, 30, 45),
-	Titanium = Color3.fromRGB(100, 110, 125),
-	Steel = Color3.fromRGB(85, 100, 120),
-	Arctic = Color3.fromRGB(175, 220, 245),
-	Glacier = Color3.fromRGB(120, 190, 220),
-	Azure = Color3.fromRGB(45, 130, 220),
-	Cobalt = Color3.fromRGB(40, 85, 190),
-	Sapphire = Color3.fromRGB(35, 65, 145),
-	Royal = Color3.fromRGB(75, 65, 200),
-	Amethyst = Color3.fromRGB(145, 105, 210),
-	Lavender = Color3.fromRGB(185, 165, 230),
-	Orchid = Color3.fromRGB(195, 115, 200),
-	Mauve = Color3.fromRGB(160, 115, 150),
-	Rose = Color3.fromRGB(220, 115, 145),
-	Blush = Color3.fromRGB(235, 155, 165),
-	Coral = Color3.fromRGB(240, 120, 100),
-	Terracotta = Color3.fromRGB(180, 95, 75),
-	Copper = Color3.fromRGB(175, 110, 75),
-	Bronze = Color3.fromRGB(155, 115, 70),
-	Champagne = Color3.fromRGB(220, 195, 155),
-	Sandstone = Color3.fromRGB(190, 165, 130),
-	Mocha = Color3.fromRGB(115, 85, 70),
-	Espresso = Color3.fromRGB(65, 48, 42),
-	Walnut = Color3.fromRGB(90, 65, 50),
-	Olive = Color3.fromRGB(115, 125, 65),
-	Matcha = Color3.fromRGB(145, 165, 110),
-	Sage = Color3.fromRGB(155, 175, 150),
-	Emerald = Color3.fromRGB(35, 145, 100),
-	Jade = Color3.fromRGB(50, 165, 135),
-	Teal = Color3.fromRGB(35, 145, 145),
-	Aquamarine = Color3.fromRGB(100, 205, 190),
-	Forest = Color3.fromRGB(35, 90, 65),
-	Pine = Color3.fromRGB(40, 75, 65),
-	Moss = Color3.fromRGB(105, 125, 85),
-	Citrus = Color3.fromRGB(190, 210, 65),
-	Marigold = Color3.fromRGB(220, 165, 55),
-	Saffron = Color3.fromRGB(225, 175, 65),
-	Tangerine = Color3.fromRGB(235, 130, 55),
-	Papaya = Color3.fromRGB(245, 155, 105),
-	Salmon = Color3.fromRGB(220, 125, 115),
-	Crimson = Color3.fromRGB(165, 40, 60),
-	Burgundy = Color3.fromRGB(105, 35, 55),
-	Garnet = Color3.fromRGB(125, 35, 50),
-	Fuchsia = Color3.fromRGB(205, 65, 155),
-	Neon = Color3.fromRGB(0, 230, 190),
-	Cyber = Color3.fromRGB(45, 190, 255),
-	Electric = Color3.fromRGB(115, 85, 255),
-	Plasma = Color3.fromRGB(185, 65, 255),
-	Laser = Color3.fromRGB(100, 255, 210),
-	TitaniumBlue = Color3.fromRGB(90, 135, 165),
-	Denim = Color3.fromRGB(65, 105, 155),
-	Slate = Color3.fromRGB(90, 105, 120),
-	Graphite = Color3.fromRGB(50, 55, 65),
-	Concrete = Color3.fromRGB(125, 130, 135),
-	Pearl = Color3.fromRGB(225, 225, 215),
-	Ivory = Color3.fromRGB(240, 235, 215),
-	Porcelain = Color3.fromRGB(225, 235, 240),
-	Onyx = Color3.fromRGB(15, 15, 18),
-	Shadow = Color3.fromRGB(40, 42, 50),
-	Storm = Color3.fromRGB(65, 75, 90),
-	Dusk = Color3.fromRGB(85, 75, 110),
-	Twilight = Color3.fromRGB(75, 65, 120),
-	Horizon = Color3.fromRGB(100, 155, 190),
-	Coastal = Color3.fromRGB(85, 175, 190),
-	Lagoon = Color3.fromRGB(35, 155, 170),
-	Atlantis = Color3.fromRGB(30, 110, 155),
-	Vintage = Color3.fromRGB(160, 135, 105),
-	Desert = Color3.fromRGB(195, 155, 105),
-	Canyon = Color3.fromRGB(165, 95, 70),
-	Redwood = Color3.fromRGB(120, 65, 55),
-	Carbon = Color3.fromRGB(35, 38, 42),
-	Mercury = Color3.fromRGB(170, 180, 190),
-	TitaniumWhite = Color3.fromRGB(215, 225, 235),
-	Celestial = Color3.fromRGB(125, 155, 220),
-	Cosmos = Color3.fromRGB(65, 55, 115),
-	Nebula = Color3.fromRGB(125, 75, 155),
-	Aurora = Color3.fromRGB(85, 195, 155),
-	Sterling = Color3.fromRGB(155, 165, 175),
-	Pistachio = Color3.fromRGB(175, 195, 125),
-	Eucalyptus = Color3.fromRGB(115, 155, 135),
-	LagoonBlue = Color3.fromRGB(55, 145, 175),
-	ArcticBlue = Color3.fromRGB(145, 205, 225),
-	Sunset = Color3.fromRGB(225, 105, 95),
-	Ember = Color3.fromRGB(195, 85, 55),
-	Honey = Color3.fromRGB(200, 155, 65),
-	Vanilla = Color3.fromRGB(230, 215, 175),
-	Driftwood = Color3.fromRGB(155, 140, 120),
+	Midnight = Color3.fromRGB(22, 24, 32),
+	Amethyst = Color3.fromRGB(48, 28, 72),
+	Ocean = Color3.fromRGB(20, 44, 66),
+	Emerald = Color3.fromRGB(20, 52, 38),
+	Crimson = Color3.fromRGB(62, 22, 28),
+	Amber = Color3.fromRGB(64, 42, 18),
+	Obsidian = Color3.fromRGB(16, 16, 18),
 }
 
-local function BuildPalette(accent)
-	local darkBase = Color3.fromRGB(14, 14, 16)
-	local lightBase = Color3.fromRGB(255, 255, 255)
+local function BuildThemePalette(baseInput)
+	local base = typeof(baseInput) == "Color3" and baseInput or (Themes[baseInput] or Themes.Midnight)
+	local h, s, v = base:ToHSV()
 	return {
-		Accent = accent,
-		MainBg = darkBase:Lerp(accent, 0.14),
-		SideBarBg = darkBase:Lerp(accent, 0.08),
-		ElementBg = darkBase:Lerp(accent, 0.10),
-		ElementHover = darkBase:Lerp(accent, 0.22),
-		InputBg = darkBase:Lerp(accent, 0.16),
-		Border = darkBase:Lerp(accent, 0.32),
-		Divider = darkBase:Lerp(accent, 0.28),
-		TextPrimary = lightBase:Lerp(accent, 0.06),
-		TextSecondary = lightBase:Lerp(accent, 0.25),
+		Primary = Color3.fromHSV(h, math.clamp(s * 0.85, 0, 1), math.clamp(v * 0.55, 0.05, 0.14)),
+		Secondary = Color3.fromHSV(h, math.clamp(s * 0.80, 0, 1), math.clamp(v * 0.75, 0.08, 0.19)),
+		Element = Color3.fromHSV(h, math.clamp(s * 0.75, 0, 1), math.clamp(v * 0.95, 0.11, 0.24)),
+		Hover = Color3.fromHSV(h, math.clamp(s * 0.70, 0, 1), math.clamp(v * 1.15, 0.15, 0.30)),
+		Stroke = Color3.fromHSV(h, math.clamp(s * 0.65, 0, 1), math.clamp(v * 1.45, 0.20, 0.42)),
+		Accent = Color3.fromHSV(h, math.clamp(math.max(s, 0.65), 0, 1), math.clamp(math.max(v * 2.8, 0.78), 0.75, 0.96)),
 	}
 end
 
-local function GetOption(options, keys, default)
-	if not options then
+local function GetOption(tbl, keys, default)
+	if type(tbl) ~= "table" then
 		return default
 	end
-	if type(keys) == "table" then
-		for _, k in ipairs(keys) do
-			if options[k] ~= nil then
-				return options[k]
-			end
+	for _, k in ipairs(keys) do
+		if tbl[k] ~= nil then
+			return tbl[k]
 		end
-	elseif options[keys] ~= nil then
-		return options[keys]
 	end
 	return default
 end
 
-local function MakeDraggable(frame)
+local function MakeDraggable(dragHandle, moveTarget)
 	local dragging = false
+	local dragInput = nil
 	local dragStart = nil
 	local startPos = nil
 
-	frame.InputBegan:Connect(function(input)
+	dragHandle.InputBegan:Connect(function(input)
 		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
 			dragging = true
 			dragStart = input.Position
-			startPos = frame.Position
+			startPos = moveTarget.Position
+
 			input.Changed:Connect(function()
 				if input.UserInputState == Enum.UserInputState.End then
 					dragging = false
@@ -156,900 +62,185 @@ local function MakeDraggable(frame)
 		end
 	end)
 
+	dragHandle.InputChanged:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+			dragInput = input
+		end
+	end)
+
 	UserInputService.InputChanged:Connect(function(input)
-		if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+		if input == dragInput and dragging then
 			local delta = input.Position - dragStart
-			local targetPos = UDim2.new(
+			moveTarget.Position = UDim2.new(
 				startPos.X.Scale,
 				startPos.X.Offset + delta.X,
 				startPos.Y.Scale,
 				startPos.Y.Offset + delta.Y
 			)
-			TweenService:Create(frame, TweenInfo.new(0.25), { Position = targetPos }):Play()
 		end
 	end)
 end
 
 function Library:Window(options)
 	options = options or {}
-	local Title = GetOption(options, { "title", "Title", "Name" }, "Shell")
-	local Description = GetOption(options, { "description", "Description", "Subtitle" }, "by The Aequalis Team")
-	local FooterText = GetOption(options, { "footer", "Footer" }, "add @hashsotuff on Discord for support")
-	local VersionText = GetOption(options, { "version", "Version" }, "4.25.1")
-	local BuildText = GetOption(options, { "build", "Build" }, "Public")
-	local ThemeArg = GetOption(options, { "theme", "Theme" }, "Plasma")
+	local WindowTitleText = GetOption(options, { "title", "Title", "Name" }, "UI Library")
+	local ThemeInput = GetOption(options, { "theme", "Theme" }, "Midnight")
 	local ToggleKey = GetOption(options, { "keybind", "Keybind", "ToggleKey" }, Enum.KeyCode.RightShift)
 
-	local RawAccent = (typeof(ThemeArg) == "Color3" and ThemeArg) or Themes[ThemeArg] or Themes.Plasma
-	local Palette = BuildPalette(RawAccent)
-	local ThemeBindings = {}
-
-	local function BindTheme(instance, property, shadeKey)
-		instance[property] = Palette[shadeKey]
-		table.insert(ThemeBindings, { Instance = instance, Property = property, Shade = shadeKey })
+	if type(ToggleKey) == "string" then
+		ToggleKey = Enum.KeyCode[ToggleKey] or Enum.KeyCode.RightShift
 	end
 
-	local existingGui = CoreGui:FindFirstChild("UI_Library")
-	if existingGui then
-		existingGui:Destroy()
-	end
+	local Theme = BuildThemePalette(ThemeInput)
 
 	local ScreenGui = Instance.new("ScreenGui")
-	ScreenGui.Name = "UI_Library"
-	ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	ScreenGui.Name = "CustomUILibrary_" .. tostring(math.random(1000, 9999))
 	ScreenGui.ResetOnSpawn = false
-	ScreenGui.Parent = CoreGui
+	ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+	local parentOk = pcall(function()
+		ScreenGui.Parent = CoreGui
+	end)
+	if not parentOk or not ScreenGui.Parent then
+		ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+	end
 
 	local MainCanvas = Instance.new("Frame", ScreenGui)
-	MainCanvas.Name = "Main"
+	MainCanvas.Name = "MainCanvas"
 	MainCanvas.AnchorPoint = Vector2.new(0.5, 0.5)
-	MainCanvas.BackgroundTransparency = 0.12
+	MainCanvas.BackgroundColor3 = Theme.Primary
+	MainCanvas.BackgroundTransparency = 0.08
 	MainCanvas.BorderSizePixel = 0
 	MainCanvas.ClipsDescendants = true
 	MainCanvas.Position = UDim2.new(0.5, 0, 0.5, 0)
 	MainCanvas.Size = UDim2.new(0, 514, 0, 339)
-	BindTheme(MainCanvas, "BackgroundColor3", "MainBg")
 
 	local MainCorner = Instance.new("UICorner", MainCanvas)
+	MainCorner.CornerRadius = UDim.new(0, 8)
 
 	local MainStroke = Instance.new("UIStroke", MainCanvas)
 	MainStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	MainStroke.Color = Theme.Stroke
 	MainStroke.Thickness = 1.25
-	BindTheme(MainStroke, "Color", "Border")
 
-	local BackgroundImage = Instance.new("ImageLabel", MainCanvas)
-	BackgroundImage.Name = "Background"
-	BackgroundImage.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-	BackgroundImage.BackgroundTransparency = 0.65
-	BackgroundImage.BorderSizePixel = 0
-	BackgroundImage.Image = "rbxassetid://17364211900"
-	BackgroundImage.ImageTransparency = 0.82
-	BackgroundImage.ScaleType = Enum.ScaleType.Crop
-	BackgroundImage.Size = UDim2.new(1, 0, 1, 0)
-	BackgroundImage.ZIndex = 0
-	BindTheme(BackgroundImage, "ImageColor3", "Accent")
+	local TopBar = Instance.new("Frame", MainCanvas)
+	TopBar.Name = "TopBar"
+	TopBar.BackgroundColor3 = Theme.Secondary
+	TopBar.BackgroundTransparency = 0.2
+	TopBar.BorderSizePixel = 0
+	TopBar.Size = UDim2.new(1, 0, 0, 32)
+	TopBar.ZIndex = 2
 
-	local BackgroundCorner = Instance.new("UICorner", BackgroundImage)
+	local TopBarDivider = Instance.new("Frame", TopBar)
+	TopBarDivider.BackgroundColor3 = Theme.Stroke
+	TopBarDivider.BorderSizePixel = 0
+	TopBarDivider.Position = UDim2.new(0, 0, 1, -1)
+	TopBarDivider.Size = UDim2.new(1, 0, 0, 1)
 
-	local BackgroundGradient = Instance.new("UIGradient", BackgroundImage)
-	BackgroundGradient.Rotation = 45
-	BackgroundGradient.Transparency = NumberSequence.new({
-		NumberSequenceKeypoint.new(0.000, 0),
-		NumberSequenceKeypoint.new(0.188, 0.53125),
-		NumberSequenceKeypoint.new(0.487, 0),
-		NumberSequenceKeypoint.new(0.705, 0.70625),
-		NumberSequenceKeypoint.new(1.000, 0),
-	})
+	local WindowTitle = Instance.new("TextLabel", TopBar)
+	WindowTitle.Name = "Title"
+	WindowTitle.BackgroundTransparency = 1
+	WindowTitle.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.SemiBold, Enum.FontStyle.Normal)
+	WindowTitle.Position = UDim2.new(0, 12, 0, 0)
+	WindowTitle.RichText = true
+	WindowTitle.Size = UDim2.new(0.7, 0, 1, 0)
+	WindowTitle.Text = WindowTitleText
+	WindowTitle.TextColor3 = Color3.fromRGB(245, 245, 245)
+	WindowTitle.TextSize = 14
+	WindowTitle.TextXAlignment = Enum.TextXAlignment.Left
+	WindowTitle.ZIndex = 3
 
-	local TopTitleLabel = Instance.new("TextLabel", MainCanvas)
-	TopTitleLabel.Name = "Title"
-	TopTitleLabel.BackgroundTransparency = 1
-	TopTitleLabel.BorderSizePixel = 0
-	TopTitleLabel.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
-	TopTitleLabel.Position = UDim2.new(0, 66, 0, 0)
-	TopTitleLabel.RichText = true
-	TopTitleLabel.Size = UDim2.new(0, 437, 0, 31)
-	TopTitleLabel.Text = string.format("<b>%s</b> <font color='rgb(135, 135, 145)'>  %s</font>", Title, Description)
-	TopTitleLabel.TextSize = 14
-	TopTitleLabel.TextXAlignment = Enum.TextXAlignment.Left
-	BindTheme(TopTitleLabel, "TextColor3", "TextPrimary")
+	local MinimizeButton = Instance.new("TextButton", TopBar)
+	MinimizeButton.Name = "Minimize"
+	MinimizeButton.AnchorPoint = Vector2.new(1, 0.5)
+	MinimizeButton.BackgroundColor3 = Theme.Element
+	MinimizeButton.BorderSizePixel = 0
+	MinimizeButton.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
+	MinimizeButton.Position = UDim2.new(1, -8, 0.5, 0)
+	MinimizeButton.Size = UDim2.new(0, 22, 0, 20)
+	MinimizeButton.Text = "-"
+	MinimizeButton.TextColor3 = Color3.fromRGB(235, 235, 235)
+	MinimizeButton.TextSize = 14
+	MinimizeButton.ZIndex = 3
 
-	local TopDivider = Instance.new("Frame", MainCanvas)
-	TopDivider.Name = "TopDivider"
-	TopDivider.AnchorPoint = Vector2.new(0.5, 0.5)
-	TopDivider.BorderSizePixel = 0
-	TopDivider.Position = UDim2.new(0.555, 0, 0, 32)
-	TopDivider.Size = UDim2.new(0, 460, 0, 1)
-	BindTheme(TopDivider, "BackgroundColor3", "Divider")
+	local MinCorner = Instance.new("UICorner", MinimizeButton)
+	MinCorner.CornerRadius = UDim.new(0, 4)
 
-	local ProfileImage = Instance.new("ImageLabel", MainCanvas)
-	ProfileImage.Name = "Profile"
-	ProfileImage.AnchorPoint = Vector2.new(1, 0)
-ProfileImage.BackgroundTransparency = 1
-ProfileImage.BorderSizePixel = 0
-ProfileImage.ClipsDescendants = true
-ProfileImage.Image = "rbxassetid://76226523669996"
-ProfileImage.Position = UDim2.new(1, -10, 0, 5)
-ProfileImage.ScaleType = Enum.ScaleType.Fit
-ProfileImage.Size = UDim2.new(0, 20, 0, 20)
-task.spawn(function()
-if LocalPlayer then
-local content, isReady = Players:GetUserThumbnailAsync(
-LocalPlayer.UserId,
-Enum.ThumbnailType.HeadShot,
-Enum.ThumbnailSize.Size100x100
-)
-if isReady then
-ProfileImage.Image = content
-end
-end
-end)
-local ProfileCorner = Instance.new("UICorner", ProfileImage)
-ProfileCorner.CornerRadius = UDim.new(1, 0)
-local ProfileStroke = Instance.new("UIStroke", ProfileImage)
-ProfileStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-ProfileStroke.Thickness = 1.25
-BindTheme(ProfileStroke, "Color", "Border")
-local BottomDivider = Instance.new("Frame", MainCanvas)
-BottomDivider.Name = "BottomDivider"
-BottomDivider.AnchorPoint = Vector2.new(0.5, 0.5)
-BottomDivider.BorderSizePixel = 0
-BottomDivider.Position = UDim2.new(0.555, 0, 0, 310)
-BottomDivider.Size = UDim2.new(0, 460, 0, 1)
-BindTheme(BottomDivider, "BackgroundColor3", "Divider")
-local BottomTitleLabel = Instance.new("TextLabel", MainCanvas)
-BottomTitleLabel.Name = "AtBottomTitle"
-BottomTitleLabel.BackgroundTransparency = 1
-BottomTitleLabel.BorderSizePixel = 0
-BottomTitleLabel.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-BottomTitleLabel.Position = UDim2.new(0.13, 0, -0.00974, 310)
-BottomTitleLabel.RichText = true
-BottomTitleLabel.Size = UDim2.new(0, 437, 0, 34)
-BottomTitleLabel.Text = FooterText
-BottomTitleLabel.TextSize = 14
-BottomTitleLabel.TextXAlignment = Enum.TextXAlignment.Left
-BindTheme(BottomTitleLabel, "TextColor3", "TextSecondary")
-local BuildBadge = Instance.new("Frame", MainCanvas)
-BuildBadge.Name = "Build"
-BuildBadge.AutomaticSize = Enum.AutomaticSize.X
-BuildBadge.BackgroundTransparency = 0.85
-BuildBadge.BorderSizePixel = 0
-BuildBadge.Position = UDim2.new(0, 397, 0, 315)
-BuildBadge.Size = UDim2.new(0, 50, 0, 19)
-BuildBadge.ZIndex = 2
-BindTheme(BuildBadge, "BackgroundColor3", "Accent")
-local BuildCorner = Instance.new("UICorner", BuildBadge)
-BuildCorner.CornerRadius = UDim.new(0, 3)
-local BuildLabel = Instance.new("TextLabel", BuildBadge)
-BuildLabel.Name = "ChannelType"
-BuildLabel.AnchorPoint = Vector2.new(0.5, 0.5)
-BuildLabel.AutomaticSize = Enum.AutomaticSize.X
-BuildLabel.BackgroundTransparency = 1
-BuildLabel.BorderSizePixel = 0
-BuildLabel.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-BuildLabel.Position = UDim2.new(0.5, 0, 0.5, 0)
-BuildLabel.Size = UDim2.new(1, 0, 1, 0)
-BuildLabel.Text = BuildText
-BuildLabel.TextSize = 10
-BuildLabel.ZIndex = 2
-BindTheme(BuildLabel, "TextColor3", "Accent")
-local VersionBadge = Instance.new("Frame", MainCanvas)
-VersionBadge.Name = "Version"
-VersionBadge.AutomaticSize = Enum.AutomaticSize.X
-VersionBadge.BackgroundTransparency = 0.85
-VersionBadge.BorderSizePixel = 0
-VersionBadge.Position = UDim2.new(0, 456, 0, 315)
-VersionBadge.Size = UDim2.new(0, 49, 0, 19)
-VersionBadge.ZIndex = 2
-BindTheme(VersionBadge, "BackgroundColor3", "ElementBg")
-local VersionCorner = Instance.new("UICorner", VersionBadge)
-VersionCorner.CornerRadius = UDim.new(0, 3)
-local VersionLabel = Instance.new("TextLabel", VersionBadge)
-VersionLabel.Name = "ChannelType"
-VersionLabel.AnchorPoint = Vector2.new(0.5, 0.5)
-VersionLabel.AutomaticSize = Enum.AutomaticSize.X
-VersionLabel.BackgroundTransparency = 1
-VersionLabel.BorderSizePixel = 0
-VersionLabel.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-VersionLabel.Position = UDim2.new(0.5, 0, 0.5, 0)
-VersionLabel.Size = UDim2.new(1, 0, 1, 0)
-VersionLabel.Text = VersionText
-VersionLabel.TextSize = 10
-VersionLabel.ZIndex = 2
-BindTheme(VersionLabel, "TextColor3", "TextSecondary")
-local SideBar = Instance.new("Frame", MainCanvas)
-SideBar.Name = "SideBar"
-SideBar.BackgroundTransparency = 0.35
-SideBar.BorderSizePixel = 0
-SideBar.ClipsDescendants = true
-SideBar.Position = UDim2.new(0, 0, 0, 0)
-SideBar.Size = UDim2.new(0, 55, 1, 0)
-BindTheme(SideBar, "BackgroundColor3", "SideBarBg")
-local SideBarStroke = Instance.new("UIStroke", SideBar)
-SideBarStroke.Thickness = 1.25
-BindTheme(SideBarStroke, "Color", "Border")
-local SideBarLogo = Instance.new("ImageLabel", SideBar)
-SideBarLogo.Name = "Icon"
-SideBarLogo.BackgroundTransparency = 1
-SideBarLogo.BorderSizePixel = 0
-SideBarLogo.Image = "rbxassetid://91130682947648"
-SideBarLogo.Position = UDim2.new(0, -2, 0, -5)
-SideBarLogo.Size = UDim2.new(0, 57, 0, 63)
-local SideBarNameText = Instance.new("TextLabel", SideBar)
-SideBarNameText.Name = "NameText"
-SideBarNameText.BackgroundTransparency = 1
-SideBarNameText.BorderSizePixel = 0
-SideBarNameText.ClipsDescendants = true
-SideBarNameText.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-SideBarNameText.Position = UDim2.new(0, 55, 0, 12)
-SideBarNameText.RichText = true
-SideBarNameText.Size = UDim2.new(0, 86, 0, 30)
-SideBarNameText.Text = Title
-SideBarNameText.TextSize = 14
-SideBarNameText.TextXAlignment = Enum.TextXAlignment.Left
-BindTheme(SideBarNameText, "TextColor3", "TextPrimary")
-local SideBarDivider = Instance.new("Frame", SideBar)
-SideBarDivider.Name = "Divider"
-SideBarDivider.BorderSizePixel = 0
-SideBarDivider.Position = UDim2.new(0, 0, 0.165, 0)
-SideBarDivider.Size = UDim2.new(0, 58, 0, 1)
-BindTheme(SideBarDivider, "BackgroundColor3", "Divider")
-local SideBarButtons = Instance.new("ScrollingFrame", SideBar)
-SideBarButtons.Name = "Buttons"
-SideBarButtons.AutomaticCanvasSize = Enum.AutomaticSize.Y
-SideBarButtons.BackgroundTransparency = 1
-SideBarButtons.BorderSizePixel = 0
-SideBarButtons.CanvasSize = UDim2.new(0, 0, 0, 0)
-SideBarButtons.Position = UDim2.new(0, 0, 0.18289, 0)
-SideBarButtons.ScrollBarThickness = 0
-SideBarButtons.Selectable = false
-SideBarButtons.Size = UDim2.new(1, 0, 0, 216)
-local SideBarButtonsPadding = Instance.new("UIPadding", SideBarButtons)
-SideBarButtonsPadding.PaddingLeft = UDim.new(0, 12)
-local SideBarButtonsLayout = Instance.new("UIListLayout", SideBarButtons)
-SideBarButtonsLayout.Padding = UDim.new(0, 15)
-SideBarButtonsLayout.SortOrder = Enum.SortOrder.LayoutOrder
-local SideBarButtonTemplate = Instance.new("TextButton")
-SideBarButtonTemplate.Name = "TabButton"
-SideBarButtonTemplate.Active = false
-SideBarButtonTemplate.BorderSizePixel = 0
-SideBarButtonTemplate.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-SideBarButtonTemplate.RichText = true
-SideBarButtonTemplate.Selectable = false
-SideBarButtonTemplate.Size = UDim2.new(0, 30, 0, 30)
-SideBarButtonTemplate.TextTransparency = 1
-local SideBarBtnCorner = Instance.new("UICorner", SideBarButtonTemplate)
-SideBarBtnCorner.CornerRadius = UDim.new(0, 5)
-local SideBarBtnLabel = Instance.new("TextLabel", SideBarButtonTemplate)
-SideBarBtnLabel.Name = "Title"
-SideBarBtnLabel.BackgroundTransparency = 1
-SideBarBtnLabel.BorderSizePixel = 0
-SideBarBtnLabel.ClipsDescendants = true
-SideBarBtnLabel.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-SideBarBtnLabel.Position = UDim2.new(0, 44, 0, 0)
-SideBarBtnLabel.Size = UDim2.new(0, 86, 0, 30)
-SideBarBtnLabel.Text = "Tab"
-SideBarBtnLabel.TextSize = 14
-SideBarBtnLabel.TextXAlignment = Enum.TextXAlignment.Left
-local SideBarBtnIcon = Instance.new("ImageLabel", SideBarButtonTemplate)
-SideBarBtnIcon.Name = "Icon"
-SideBarBtnIcon.AnchorPoint = Vector2.new(0.5, 0.5)
-SideBarBtnIcon.BackgroundTransparency = 1
-SideBarBtnIcon.BorderSizePixel = 0
-SideBarBtnIcon.Image = "rbxassetid://11432831839"
-SideBarBtnIcon.Position = UDim2.new(0.5, 0, 0.5, 0)
-SideBarBtnIcon.Size = UDim2.new(0, 23, 0, 23)
-local MinimizeText = Instance.new("TextLabel", SideBar)
-MinimizeText.Name = "MinimizeText"
-MinimizeText.BackgroundTransparency = 1
-MinimizeText.BorderSizePixel = 0
-MinimizeText.ClipsDescendants = true
-MinimizeText.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-MinimizeText.Position = UDim2.new(0, 55, 0, 296)
-MinimizeText.RichText = true
-MinimizeText.Size = UDim2.new(0, 86, 0, 30)
-MinimizeText.Text = "Minimize"
-MinimizeText.TextSize = 14
-MinimizeText.TextXAlignment = Enum.TextXAlignment.Left
-BindTheme(MinimizeText, "TextColor3", "TextPrimary")
-local MinimizeButton = Instance.new("TextButton", SideBar)
-MinimizeButton.Name = "Minimize"
-MinimizeButton.Active = false
-MinimizeButton.AnchorPoint = Vector2.new(0.5, 1)
-MinimizeButton.BackgroundTransparency = 1
-MinimizeButton.BorderSizePixel = 0
-MinimizeButton.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-MinimizeButton.Position = UDim2.new(0, 27, 0, 326)
-MinimizeButton.RichText = true
-MinimizeButton.Selectable = false
-MinimizeButton.Size = UDim2.new(0, 30, 0, 30)
-MinimizeButton.TextTransparency = 1
-BindTheme(MinimizeButton, "BackgroundColor3", "ElementBg")
-local MinimizeCorner = Instance.new("UICorner", MinimizeButton)
-MinimizeCorner.CornerRadius = UDim.new(0, 5)
-local MinimizeIcon = Instance.new("ImageLabel", MinimizeButton)
-MinimizeIcon.Name = "Icon"
-MinimizeIcon.AnchorPoint = Vector2.new(0.5, 0.5)
-MinimizeIcon.BackgroundTransparency = 1
-MinimizeIcon.BorderSizePixel = 0
-MinimizeIcon.Image = "rbxassetid://126724641906192"
-MinimizeIcon.Position = UDim2.new(0, 15, 0, 15)
-MinimizeIcon.Size = UDim2.new(0, 23, 0, 23)
-BindTheme(MinimizeIcon, "ImageColor3", "TextPrimary")
-local TabContainer = Instance.new("Frame", MainCanvas)
-TabContainer.Name = "TabContainer"
-TabContainer.BackgroundTransparency = 1
-TabContainer.BorderSizePixel = 0
-TabContainer.ClipsDescendants = true
-TabContainer.Position = UDim2.new(0.12062, 0, 0.10065, 0)
-TabContainer.Size = UDim2.new(0.87438, 0, 0.81661, 0)
-local TabSizeConstraint = Instance.new("UISizeConstraint", TabContainer)
-TabSizeConstraint.MaxSize = Vector2.new(800, 600)
-TabSizeConstraint.MinSize = Vector2.new(200, 150)
-local TabPageLayout = Instance.new("UIPageLayout", TabContainer)
-TabPageLayout.EasingStyle = Enum.EasingStyle.Quint
-TabPageLayout.FillDirection = Enum.FillDirection.Vertical
-TabPageLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-TabPageLayout.SortOrder = Enum.SortOrder.LayoutOrder
-TabPageLayout.TweenTime = 0.25
-TabPageLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-local TabPageTemplate = Instance.new("ScrollingFrame")
-TabPageTemplate.Name = "TabPage"
-TabPageTemplate.Active = true
-TabPageTemplate.AnchorPoint = Vector2.new(0.5, 0.5)
-TabPageTemplate.AutomaticCanvasSize = Enum.AutomaticSize.Y
-TabPageTemplate.BackgroundTransparency = 1
-TabPageTemplate.BorderSizePixel = 0
-TabPageTemplate.CanvasSize = UDim2.new(0, 0, 0, 0)
-TabPageTemplate.Position = UDim2.new(0.5, 0, 0.51985, 0)
-TabPageTemplate.ScrollBarImageTransparency = 0.25
-TabPageTemplate.ScrollBarThickness = 2
-TabPageTemplate.Size = UDim2.new(1, 0, 1, 0)
-local TabPageLayoutList = Instance.new("UIListLayout", TabPageTemplate)
-TabPageLayoutList.HorizontalAlignment = Enum.HorizontalAlignment.Center
-TabPageLayoutList.Padding = UDim.new(0, 6)
-TabPageLayoutList.SortOrder = Enum.SortOrder.LayoutOrder
-local TabPagePadding = Instance.new("UIPadding", TabPageTemplate)
-TabPagePadding.PaddingBottom = UDim.new(0, 8)
-TabPagePadding.PaddingLeft = UDim.new(0, 5)
-TabPagePadding.PaddingRight = UDim.new(0, 5)
-TabPagePadding.PaddingTop = UDim.new(0, 8)
-local DividerTemplate = Instance.new("Frame")
-DividerTemplate.Name = "Divider"
-DividerTemplate.BorderSizePixel = 0
-DividerTemplate.Size = UDim2.new(1, -10, 0, 1)
-local SectionTemplate = Instance.new("Frame")
-SectionTemplate.Name = "SectionTitle"
-SectionTemplate.BackgroundTransparency = 1
-SectionTemplate.BorderSizePixel = 0
-SectionTemplate.Size = UDim2.new(1, -10, 0, 18)
-local SectionTitleLabel = Instance.new("TextLabel", SectionTemplate)
-SectionTitleLabel.Name = "Title"
-SectionTitleLabel.BackgroundTransparency = 1
-SectionTitleLabel.BorderSizePixel = 0
-SectionTitleLabel.FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-SectionTitleLabel.Position = UDim2.new(0, 2, 0, 2)
-SectionTitleLabel.Size = UDim2.new(1, -4, 0, 14)
-SectionTitleLabel.Text = "Section"
-SectionTitleLabel.TextScaled = true
-SectionTitleLabel.TextSize = 13
-SectionTitleLabel.TextWrapped = true
-SectionTitleLabel.TextXAlignment = Enum.TextXAlignment.Left
-local SectionTitleConstraint = Instance.new("UITextSizeConstraint", SectionTitleLabel)
-SectionTitleConstraint.MaxTextSize = 13
-local ButtonTemplate = Instance.new("Frame")
-ButtonTemplate.Name = "Button"
-ButtonTemplate.BackgroundTransparency = 0.25
-ButtonTemplate.BorderSizePixel = 0
-ButtonTemplate.Size = UDim2.new(1, -10, 0, 44)
-local ButtonCorner = Instance.new("UICorner", ButtonTemplate)
-ButtonCorner.CornerRadius = UDim.new(0, 4)
-local ButtonStroke = Instance.new("UIStroke", ButtonTemplate)
-ButtonStroke.Name = "UIStroke"
-local ButtonIcon = Instance.new("ImageLabel", ButtonTemplate)
-ButtonIcon.Name = "Icon"
-ButtonIcon.AnchorPoint = Vector2.new(1, 0.5)
-ButtonIcon.BackgroundTransparency = 1
-ButtonIcon.BorderSizePixel = 0
-ButtonIcon.Image = "rbxassetid://11432848110"
-ButtonIcon.ImageTransparency = 0.4
-ButtonIcon.Position = UDim2.new(0.975, 0, 0.5, 0)
-ButtonIcon.ScaleType = Enum.ScaleType.Fit
-ButtonIcon.Size = UDim2.new(0, 20, 0, 20)
-local ButtonInteract = Instance.new("TextButton", ButtonTemplate)
-ButtonInteract.Name = "Interact"
-ButtonInteract.AnchorPoint = Vector2.new(0.5, 0.5)
-ButtonInteract.BackgroundTransparency = 1
-ButtonInteract.BorderSizePixel = 0
-ButtonInteract.Position = UDim2.new(0.5, 0, 0.5, 0)
-ButtonInteract.Size = UDim2.new(1, 0, 1, 0)
-ButtonInteract.Text = ""
-ButtonInteract.TextTransparency = 1
-ButtonInteract.ZIndex = 5
-local ButtonTitle = Instance.new("TextLabel", ButtonTemplate)
-ButtonTitle.Name = "Title"
-ButtonTitle.BackgroundTransparency = 1
-ButtonTitle.BorderSizePixel = 0
-ButtonTitle.FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-ButtonTitle.Position = UDim2.new(0, 12, 0, 6)
-ButtonTitle.Size = UDim2.new(0.82, 0, 0, 15)
-ButtonTitle.Text = "Button"
-ButtonTitle.TextSize = 14
-ButtonTitle.TextXAlignment = Enum.TextXAlignment.Left
-local ButtonDesc = Instance.new("TextLabel", ButtonTemplate)
-ButtonDesc.Name = "Description"
-ButtonDesc.BackgroundTransparency = 1
-ButtonDesc.BorderSizePixel = 0
-ButtonDesc.FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
-ButtonDesc.Position = UDim2.new(0, 12, 0, 22)
-ButtonDesc.Size = UDim2.new(0.82, 0, 0, 14)
-ButtonDesc.Text = ""
-ButtonDesc.TextSize = 12
-ButtonDesc.TextXAlignment = Enum.TextXAlignment.Left
-local ToggleTemplate = Instance.new("Frame")
-ToggleTemplate.Name = "Toggle"
-ToggleTemplate.BackgroundTransparency = 0.25
-ToggleTemplate.BorderSizePixel = 0
-ToggleTemplate.Size = UDim2.new(1, -10, 0, 44)
-local ToggleCorner = Instance.new("UICorner", ToggleTemplate)
-ToggleCorner.CornerRadius = UDim.new(0, 4)
-local ToggleStroke = Instance.new("UIStroke", ToggleTemplate)
-ToggleStroke.Name = "UIStroke"
-local ToggleInteract = Instance.new("TextButton", ToggleTemplate)
-ToggleInteract.Name = "Interact"
-ToggleInteract.AnchorPoint = Vector2.new(0.5, 0.5)
-ToggleInteract.BackgroundTransparency = 1
-ToggleInteract.BorderSizePixel = 0
-ToggleInteract.Position = UDim2.new(0.5, 0, 0.5, 0)
-ToggleInteract.Size = UDim2.new(1, 0, 1, 0)
-ToggleInteract.Text = ""
-ToggleInteract.TextTransparency = 1
-ToggleInteract.ZIndex = 5
-local ToggleSwitch = Instance.new("Frame", ToggleTemplate)
-ToggleSwitch.Name = "Switch"
-ToggleSwitch.AnchorPoint = Vector2.new(1, 0.5)
-ToggleSwitch.BorderSizePixel = 0
-ToggleSwitch.Position = UDim2.new(0.975, 0, 0.5, 0)
-ToggleSwitch.Size = UDim2.new(0, 40, 0, 20)
-local ToggleSwitchCorner = Instance.new("UICorner", ToggleSwitch)
-ToggleSwitchCorner.CornerRadius = UDim.new(0, 15)
-local ToggleSwitchStroke = Instance.new("UIStroke", ToggleSwitch)
-ToggleSwitchStroke.Name = "UIStroke"
-local ToggleIndicator = Instance.new("Frame", ToggleSwitch)
-ToggleIndicator.Name = "Indicator"
-ToggleIndicator.AnchorPoint = Vector2.new(0, 0.5)
-ToggleIndicator.BorderSizePixel = 0
-ToggleIndicator.Position = UDim2.new(0.08, 0, 0.5, 0)
-ToggleIndicator.Size = UDim2.new(0, 14, 0, 14)
-local ToggleIndicatorCorner = Instance.new("UICorner", ToggleIndicator)
-ToggleIndicatorCorner.CornerRadius = UDim.new(1, 0)
-local ToggleTitle = Instance.new("TextLabel", ToggleTemplate)
-ToggleTitle.Name = "Title"
-ToggleTitle.BackgroundTransparency = 1
-ToggleTitle.BorderSizePixel = 0
-ToggleTitle.FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-ToggleTitle.Position = UDim2.new(0, 12, 0, 6)
-ToggleTitle.Size = UDim2.new(0.75, 0, 0, 15)
-ToggleTitle.Text = "Toggle"
-ToggleTitle.TextSize = 14
-ToggleTitle.TextXAlignment = Enum.TextXAlignment.Left
-local ToggleDesc = Instance.new("TextLabel", ToggleTemplate)
-ToggleDesc.Name = "Description"
-ToggleDesc.BackgroundTransparency = 1
-ToggleDesc.BorderSizePixel = 0
-ToggleDesc.FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
-ToggleDesc.Position = UDim2.new(0, 12, 0, 22)
-ToggleDesc.Size = UDim2.new(0.75, 0, 0, 14)
-ToggleDesc.Text = ""
-ToggleDesc.TextSize = 12
-ToggleDesc.TextXAlignment = Enum.TextXAlignment.Left
-local RadioTemplate = Instance.new("Frame")
-RadioTemplate.Name = "Toggle_Radio"
-RadioTemplate.BackgroundTransparency = 0.25
-RadioTemplate.BorderSizePixel = 0
-RadioTemplate.Size = UDim2.new(1, -10, 0, 44)
-local RadioCorner = Instance.new("UICorner", RadioTemplate)
-RadioCorner.CornerRadius = UDim.new(0, 4)
-local RadioStroke = Instance.new("UIStroke", RadioTemplate)
-RadioStroke.Name = "UIStroke"
-local RadioInteract = Instance.new("TextButton", RadioTemplate)
-RadioInteract.Name = "Interact"
-RadioInteract.AnchorPoint = Vector2.new(0.5, 0.5)
-RadioInteract.BackgroundTransparency = 1
-RadioInteract.BorderSizePixel = 0
-RadioInteract.Position = UDim2.new(0.5, 0, 0.5, 0)
-RadioInteract.Size = UDim2.new(1, 0, 1, 0)
-RadioInteract.Text = ""
-RadioInteract.TextTransparency = 1
-RadioInteract.ZIndex = 5
-local RadioSwitch = Instance.new("Frame", RadioTemplate)
-RadioSwitch.Name = "Switch"
-RadioSwitch.AnchorPoint = Vector2.new(1, 0.5)
-RadioSwitch.BorderSizePixel = 0
-RadioSwitch.Position = UDim2.new(0.975, 0, 0.5, 0)
-RadioSwitch.Size = UDim2.new(0, 22, 0, 22)
-local RadioSwitchCorner = Instance.new("UICorner", RadioSwitch)
-RadioSwitchCorner.CornerRadius = UDim.new(1, 0)
-local RadioSwitchStroke = Instance.new("UIStroke", RadioSwitch)
-RadioSwitchStroke.Name = "UIStroke"
-local RadioIndicator = Instance.new("Frame", RadioSwitch)
-RadioIndicator.Name = "Indicator"
-RadioIndicator.AnchorPoint = Vector2.new(0.5, 0.5)
-RadioIndicator.BorderSizePixel = 0
-RadioIndicator.Position = UDim2.new(0.5, 0, 0.5, 0)
-RadioIndicator.Size = UDim2.new(0, 0, 0, 0)
-local RadioIndicatorCorner = Instance.new("UICorner", RadioIndicator)
-RadioIndicatorCorner.CornerRadius = UDim.new(1, 0)
-local RadioTitle = Instance.new("TextLabel", RadioTemplate)
-RadioTitle.Name = "Title"
-RadioTitle.BackgroundTransparency = 1
-RadioTitle.BorderSizePixel = 0
-RadioTitle.FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-RadioTitle.Position = UDim2.new(0, 12, 0, 6)
-RadioTitle.Size = UDim2.new(0.75, 0, 0, 15)
-RadioTitle.Text = "Radio"
-RadioTitle.TextSize = 14
-RadioTitle.TextXAlignment = Enum.TextXAlignment.Left
-local RadioDesc = Instance.new("TextLabel", RadioTemplate)
-RadioDesc.Name = "Description"
-RadioDesc.BackgroundTransparency = 1
-RadioDesc.BorderSizePixel = 0
-RadioDesc.FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
-RadioDesc.Position = UDim2.new(0, 12, 0, 22)
-RadioDesc.Size = UDim2.new(0.75, 0, 0, 14)
-RadioDesc.Text = ""
-RadioDesc.TextSize = 12
-RadioDesc.TextXAlignment = Enum.TextXAlignment.Left
-local SliderTemplate = Instance.new("Frame")
-SliderTemplate.Name = "Slider"
-SliderTemplate.BackgroundTransparency = 0.25
-SliderTemplate.BorderSizePixel = 0
-SliderTemplate.Size = UDim2.new(1, -10, 0, 52)
-local SliderCorner = Instance.new("UICorner", SliderTemplate)
-SliderCorner.CornerRadius = UDim.new(0, 4)
-local SliderStroke = Instance.new("UIStroke", SliderTemplate)
-SliderStroke.Name = "UIStroke"
-local SliderTitle = Instance.new("TextLabel", SliderTemplate)
-SliderTitle.Name = "Title"
-SliderTitle.BackgroundTransparency = 1
-SliderTitle.BorderSizePixel = 0
-SliderTitle.FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-SliderTitle.Position = UDim2.new(0, 12, 0, 6)
-SliderTitle.Size = UDim2.new(0.65, 0, 0, 15)
-SliderTitle.Text = "Slider"
-SliderTitle.TextSize = 14
-SliderTitle.TextXAlignment = Enum.TextXAlignment.Left
-local SliderDesc = Instance.new("TextLabel", SliderTemplate)
-SliderDesc.Name = "Description"
-SliderDesc.BackgroundTransparency = 1
-SliderDesc.BorderSizePixel = 0
-SliderDesc.FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
-SliderDesc.Position = UDim2.new(0, 12, 0, 21)
-SliderDesc.Size = UDim2.new(0.65, 0, 0, 13)
-SliderDesc.Text = ""
-SliderDesc.TextSize = 11
-SliderDesc.TextXAlignment = Enum.TextXAlignment.Left
-local SliderInfo = Instance.new("TextLabel", SliderTemplate)
-SliderInfo.Name = "Information"
-SliderInfo.AnchorPoint = Vector2.new(1, 0)
-SliderInfo.BackgroundTransparency = 1
-SliderInfo.BorderSizePixel = 0
-SliderInfo.FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-SliderInfo.Position = UDim2.new(0.975, 0, 0, 6)
-SliderInfo.Size = UDim2.new(0.25, 0, 0, 15)
-SliderInfo.Text = "50"
-SliderInfo.TextSize = 13
-SliderInfo.TextXAlignment = Enum.TextXAlignment.Right
-local SliderTrack = Instance.new("Frame", SliderTemplate)
-SliderTrack.Name = "Main"
-SliderTrack.AnchorPoint = Vector2.new(0.5, 1)
-SliderTrack.BackgroundTransparency = 0.78
-SliderTrack.BorderSizePixel = 0
-SliderTrack.Position = UDim2.new(0.5, 0, 1, -8)
-SliderTrack.Size = UDim2.new(1, -24, 0, 8)
-local SliderTrackCorner = Instance.new("UICorner", SliderTrack)
-SliderTrackCorner.CornerRadius = UDim.new(0, 6)
-local SliderProgress = Instance.new("Frame", SliderTrack)
-SliderProgress.Name = "Progress"
-SliderProgress.BorderSizePixel = 0
-SliderProgress.Size = UDim2.new(0.5, 0, 1, 0)
-local SliderProgressCorner = Instance.new("UICorner", SliderProgress)
-SliderProgressCorner.CornerRadius = UDim.new(0, 6)
-local SliderInteract = Instance.new("TextButton", SliderTrack)
-SliderInteract.Name = "Interact"
-SliderInteract.BackgroundTransparency = 1
-SliderInteract.BorderSizePixel = 0
-SliderInteract.Position = UDim2.new(0, 0, -0.6, 0)
-SliderInteract.Size = UDim2.new(1, 0, 2.2, 0)
-SliderInteract.Text = ""
-SliderInteract.TextTransparency = 1
-SliderInteract.ZIndex = 10
-local InputTemplate = Instance.new("Frame")
-InputTemplate.Name = "Input"
-InputTemplate.BackgroundTransparency = 0.25
-InputTemplate.BorderSizePixel = 0
-InputTemplate.Size = UDim2.new(1, -10, 0, 44)
-local InputCorner = Instance.new("UICorner", InputTemplate)
-InputCorner.CornerRadius = UDim.new(0, 4)
-local InputStroke = Instance.new("UIStroke", InputTemplate)
-InputStroke.Name = "UIStroke"
-local InputFrame = Instance.new("Frame", InputTemplate)
-InputFrame.Name = "InputFrame"
-InputFrame.AnchorPoint = Vector2.new(1, 0.5)
-InputFrame.BorderSizePixel = 0
-InputFrame.Position = UDim2.new(0.975, 0, 0.5, 0)
-InputFrame.Size = UDim2.new(0, 110, 0, 26)
-local InputFrameStroke = Instance.new("UIStroke", InputFrame)
-InputFrameStroke.Name = "UIStroke"
-local InputFrameCorner = Instance.new("UICorner", InputFrame)
-InputFrameCorner.CornerRadius = UDim.new(0, 5)
-local InputBox = Instance.new("TextBox", InputFrame)
-InputBox.Name = "InputBox"
-InputBox.AnchorPoint = Vector2.new(0.5, 0.5)
-InputBox.BackgroundTransparency = 1
-InputBox.BorderSizePixel = 0
-InputBox.ClearTextOnFocus = false
-InputBox.FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-InputBox.PlaceholderText = "Type..."
-InputBox.Position = UDim2.new(0.5, 0, 0.5, 0)
-InputBox.Size = UDim2.new(0.88, 0, 0.8, 0)
-InputBox.Text = ""
-InputBox.TextSize = 13
-InputBox.TextWrapped = true
-local InputTitle = Instance.new("TextLabel", InputTemplate)
-InputTitle.Name = "Title"
-InputTitle.BackgroundTransparency = 1
-InputTitle.BorderSizePixel = 0
-InputTitle.FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-InputTitle.Position = UDim2.new(0, 12, 0, 6)
-InputTitle.Size = UDim2.new(0.62, 0, 0, 15)
-InputTitle.Text = "Input"
-InputTitle.TextSize = 14
-InputTitle.TextXAlignment = Enum.TextXAlignment.Left
-local InputDesc = Instance.new("TextLabel", InputTemplate)
-InputDesc.Name = "Description"
-InputDesc.BackgroundTransparency = 1
-InputDesc.BorderSizePixel = 0
-InputDesc.FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
-InputDesc.Position = UDim2.new(0, 12, 0, 22)
-InputDesc.Size = UDim2.new(0.62, 0, 0, 14)
-InputDesc.Text = ""
-InputDesc.TextSize = 12
-InputDesc.TextXAlignment = Enum.TextXAlignment.Left
-local KeybindTemplate = Instance.new("Frame")
-KeybindTemplate.Name = "Keybind"
-KeybindTemplate.BackgroundTransparency = 0.25
-KeybindTemplate.BorderSizePixel = 0
-KeybindTemplate.Size = UDim2.new(1, -10, 0, 44)
-local KeybindCorner = Instance.new("UICorner", KeybindTemplate)
-KeybindCorner.CornerRadius = UDim.new(0, 4)
-local KeybindStroke = Instance.new("UIStroke", KeybindTemplate)
-KeybindStroke.Name = "UIStroke"
-local KeybindFrame = Instance.new("Frame", KeybindTemplate)
-KeybindFrame.Name = "KeybindFrame"
-KeybindFrame.AnchorPoint = Vector2.new(1, 0.5)
-KeybindFrame.AutomaticSize = Enum.AutomaticSize.X
-KeybindFrame.BorderSizePixel = 0
-KeybindFrame.Position = UDim2.new(0.975, 0, 0.5, 0)
-KeybindFrame.Size = UDim2.new(0, 42, 0, 26)
-local KeybindFramePadding = Instance.new("UIPadding", KeybindFrame)
-KeybindFramePadding.PaddingLeft = UDim.new(0, 8)
-KeybindFramePadding.PaddingRight = UDim.new(0, 8)
-local KeybindFrameStroke = Instance.new("UIStroke", KeybindFrame)
-KeybindFrameStroke.Name = "UIStroke"
-local KeybindFrameCorner = Instance.new("UICorner", KeybindFrame)
-KeybindFrameCorner.CornerRadius = UDim.new(0, 5)
-local KeybindBox = Instance.new("TextButton", KeybindFrame)
-KeybindBox.Name = "KeybindBox"
-KeybindBox.AnchorPoint = Vector2.new(0.5, 0.5)
-KeybindBox.AutomaticSize = Enum.AutomaticSize.X
-KeybindBox.BackgroundTransparency = 1
-KeybindBox.BorderSizePixel = 0
-KeybindBox.FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-KeybindBox.Position = UDim2.new(0.5, 0, 0.5, 0)
-KeybindBox.Size = UDim2.new(0, 26, 1, 0)
-KeybindBox.Text = "None"
-KeybindBox.TextSize = 13
-local KeybindTitle = Instance.new("TextLabel", KeybindTemplate)
-KeybindTitle.Name = "Title"
-KeybindTitle.BackgroundTransparency = 1
-KeybindTitle.BorderSizePixel = 0
-KeybindTitle.FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-KeybindTitle.Position = UDim2.new(0, 12, 0, 6)
-KeybindTitle.Size = UDim2.new(0.7, 0, 0, 15)
-KeybindTitle.Text = "Keybind"
-KeybindTitle.TextSize = 14
-KeybindTitle.TextXAlignment = Enum.TextXAlignment.Left
-local KeybindDesc = Instance.new("TextLabel", KeybindTemplate)
-KeybindDesc.Name = "Description"
-KeybindDesc.BackgroundTransparency = 1
-KeybindDesc.BorderSizePixel = 0
-KeybindDesc.FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
-KeybindDesc.Position = UDim2.new(0, 12, 0, 22)
-KeybindDesc.Size = UDim2.new(0.7, 0, 0, 14)
-KeybindDesc.Text = ""
-KeybindDesc.TextSize = 12
-KeybindDesc.TextXAlignment = Enum.TextXAlignment.Left
-local ParagraphTemplate = Instance.new("Frame")
-ParagraphTemplate.Name = "Paragraph"
-ParagraphTemplate.AutomaticSize = Enum.AutomaticSize.Y
-ParagraphTemplate.BackgroundTransparency = 0.25
-ParagraphTemplate.BorderSizePixel = 0
-ParagraphTemplate.Size = UDim2.new(1, -10, 0, 54)
-local ParagraphPadding = Instance.new("UIPadding", ParagraphTemplate)
-ParagraphPadding.PaddingBottom = UDim.new(0, 10)
-ParagraphPadding.PaddingLeft = UDim.new(0, 12)
-ParagraphPadding.PaddingRight = UDim.new(0, 12)
-ParagraphPadding.PaddingTop = UDim.new(0, 10)
-local ParagraphCorner = Instance.new("UICorner", ParagraphTemplate)
-ParagraphCorner.CornerRadius = UDim.new(0, 4)
-local ParagraphStroke = Instance.new("UIStroke", ParagraphTemplate)
-ParagraphStroke.Name = "UIStroke"
-local ParagraphTitle = Instance.new("TextLabel", ParagraphTemplate)
-ParagraphTitle.Name = "Title"
-ParagraphTitle.BackgroundTransparency = 1
-ParagraphTitle.BorderSizePixel = 0
-ParagraphTitle.FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-ParagraphTitle.Size = UDim2.new(0.9, 0, 0, 16)
-ParagraphTitle.Text = "Paragraph"
-ParagraphTitle.TextSize = 14
-ParagraphTitle.TextXAlignment = Enum.TextXAlignment.Left
-local ParagraphIndicator = Instance.new("ImageLabel", ParagraphTemplate)
-ParagraphIndicator.Name = "ElementIndicator"
-ParagraphIndicator.AnchorPoint = Vector2.new(1, 0)
-ParagraphIndicator.BackgroundTransparency = 1
-ParagraphIndicator.BorderSizePixel = 0
-ParagraphIndicator.Image = "rbxassetid://12974281519"
-ParagraphIndicator.ImageTransparency = 0.5
-ParagraphIndicator.Position = UDim2.new(1, 0, 0, 0)
-ParagraphIndicator.ScaleType = Enum.ScaleType.Fit
-ParagraphIndicator.Size = UDim2.new(0, 18, 0, 18)
-local ParagraphContent = Instance.new("TextLabel", ParagraphTemplate)
-ParagraphContent.Name = "Content"
-ParagraphContent.AutomaticSize = Enum.AutomaticSize.Y
-ParagraphContent.BackgroundTransparency = 1
-ParagraphContent.BorderSizePixel = 0
-ParagraphContent.FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
-ParagraphContent.Position = UDim2.new(0, 0, 0, 22)
-ParagraphContent.Size = UDim2.new(1, 0, 0, 16)
-ParagraphContent.Text = ""
-ParagraphContent.TextSize = 13
-ParagraphContent.TextWrapped = true
-ParagraphContent.TextXAlignment = Enum.TextXAlignment.Left
-ParagraphContent.TextYAlignment = Enum.TextYAlignment.Top
-local DropdownTemplate = Instance.new("Frame")
-DropdownTemplate.Name = "Dropdown"
-DropdownTemplate.BackgroundTransparency = 0.25
-DropdownTemplate.BorderSizePixel = 0
-DropdownTemplate.ClipsDescendants = true
-DropdownTemplate.Size = UDim2.new(1, -10, 0, 44)
-local DropdownCorner = Instance.new("UICorner", DropdownTemplate)
-DropdownCorner.CornerRadius = UDim.new(0, 4)
-local DropdownStroke = Instance.new("UIStroke", DropdownTemplate)
-DropdownStroke.Name = "UIStroke"
-local DropdownTitle = Instance.new("TextLabel", DropdownTemplate)
-DropdownTitle.Name = "Title"
-DropdownTitle.BackgroundTransparency = 1
-DropdownTitle.BorderSizePixel = 0
-DropdownTitle.FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-DropdownTitle.Position = UDim2.new(0, 12, 0, 6)
-DropdownTitle.Size = UDim2.new(0.55, 0, 0, 15)
-DropdownTitle.Text = "Dropdown"
-DropdownTitle.TextSize = 14
-DropdownTitle.TextXAlignment = Enum.TextXAlignment.Left
-DropdownTitle.ZIndex = 3
-local DropdownDesc = Instance.new("TextLabel", DropdownTemplate)
-DropdownDesc.Name = "Description"
-DropdownDesc.BackgroundTransparency = 1
-DropdownDesc.BorderSizePixel = 0
-DropdownDesc.FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
-DropdownDesc.Position = UDim2.new(0, 12, 0, 22)
-DropdownDesc.Size = UDim2.new(0.55, 0, 0, 14)
-DropdownDesc.Text = ""
-DropdownDesc.TextSize = 12
-DropdownDesc.TextXAlignment = Enum.TextXAlignment.Left
-DropdownDesc.ZIndex = 3
-local DropdownSelected = Instance.new("TextLabel", DropdownTemplate)
-DropdownSelected.Name = "Selected"
-DropdownSelected.AnchorPoint = Vector2.new(1, 0.5)
-DropdownSelected.BackgroundTransparency = 1
-DropdownSelected.BorderSizePixel = 0
-DropdownSelected.FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-DropdownSelected.Position = UDim2.new(1, -36, 0, 22)
-DropdownSelected.Size = UDim2.new(0.32, 0, 0, 16)
-DropdownSelected.Text = "None"
-DropdownSelected.TextSize = 13
-DropdownSelected.TextTruncate = Enum.TextTruncate.AtEnd
-DropdownSelected.TextXAlignment = Enum.TextXAlignment.Right
-DropdownSelected.ZIndex = 3
-local DropdownArrow = Instance.new("ImageLabel", DropdownTemplate)
-DropdownArrow.Name = "Toggle"
-DropdownArrow.AnchorPoint = Vector2.new(1, 0.5)
-DropdownArrow.BackgroundTransparency = 1
-DropdownArrow.BorderSizePixel = 0
-DropdownArrow.Image = "rbxassetid://3926305904"
-DropdownArrow.ImageRectOffset = Vector2.new(564, 284)
-DropdownArrow.ImageRectSize = Vector2.new(36, 36)
-DropdownArrow.Position = UDim2.new(1, -10, 0, 22)
-DropdownArrow.Size = UDim2.new(0, 22, 0, 22)
-DropdownArrow.ZIndex = 3
-local DropdownHeaderInteract = Instance.new("TextButton", DropdownTemplate)
-DropdownHeaderInteract.Name = "Interact"
-DropdownHeaderInteract.BackgroundTransparency = 1
-DropdownHeaderInteract.BorderSizePixel = 0
-DropdownHeaderInteract.Size = UDim2.new(1, 0, 0, 44)
-DropdownHeaderInteract.Text = ""
-DropdownHeaderInteract.TextTransparency = 1
-DropdownHeaderInteract.ZIndex = 5
-local DropdownList = Instance.new("ScrollingFrame", DropdownTemplate)
-DropdownList.Name = "List"
-DropdownList.Active = true
-DropdownList.AutomaticCanvasSize = Enum.AutomaticSize.Y
-DropdownList.BackgroundTransparency = 1
-DropdownList.BorderSizePixel = 0
-DropdownList.CanvasSize = UDim2.new(0, 0, 0, 0)
-DropdownList.Position = UDim2.new(0, 0, 0, 46)
-DropdownList.ScrollBarImageTransparency = 0.6
-DropdownList.ScrollBarThickness = 2
-DropdownList.Size = UDim2.new(1, 0, 0, 128)
-local DropdownListLayout = Instance.new("UIListLayout", DropdownList)
-DropdownListLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-DropdownListLayout.Padding = UDim.new(0, 5)
-DropdownListLayout.SortOrder = Enum.SortOrder.LayoutOrder
-local DropdownListPadding = Instance.new("UIPadding", DropdownList)
-DropdownListPadding.PaddingBottom = UDim.new(0, 4)
-DropdownListPadding.PaddingTop = UDim.new(0, 2)
-local DropdownOptionTemplate = Instance.new("Frame")
-DropdownOptionTemplate.Name = "Option"
-DropdownOptionTemplate.BorderSizePixel = 0
-DropdownOptionTemplate.Size = UDim2.new(1, -20, 0, 30)
-local DropdownOptionCorner = Instance.new("UICorner", DropdownOptionTemplate)
-DropdownOptionCorner.CornerRadius = UDim.new(0, 5)
-local DropdownOptionStroke = Instance.new("UIStroke", DropdownOptionTemplate)
-DropdownOptionStroke.Name = "UIStroke"
-local DropdownOptionTitle = Instance.new("TextLabel", DropdownOptionTemplate)
-DropdownOptionTitle.Name = "Title"
-DropdownOptionTitle.AnchorPoint = Vector2.new(0, 0.5)
-DropdownOptionTitle.BackgroundTransparency = 1
-DropdownOptionTitle.BorderSizePixel = 0
-DropdownOptionTitle.FontFace = Font.new("rbxasset://fonts/families/GothamSSm.json", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-DropdownOptionTitle.Position = UDim2.new(0, 10, 0.5, 0)
-DropdownOptionTitle.Size = UDim2.new(1, -20, 0, 14)
-DropdownOptionTitle.Text = "Option"
-DropdownOptionTitle.TextSize = 13
-DropdownOptionTitle.TextXAlignment = Enum.TextXAlignment.Left
-local DropdownOptionInteract = Instance.new("TextButton", DropdownOptionTemplate)
-DropdownOptionInteract.Name = "Interact"
-DropdownOptionInteract.BackgroundTransparency = 1
-DropdownOptionInteract.BorderSizePixel = 0
-DropdownOptionInteract.Size = UDim2.new(1, 0, 1, 0)
-DropdownOptionInteract.Text = ""
-DropdownOptionInteract.TextTransparency = 1
-DropdownOptionInteract.ZIndex = 5
-local NotificationsOverlay = Instance.new("Frame", MainCanvas)
-NotificationsOverlay.Name = "Notifications"
-NotificationsOverlay.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-NotificationsOverlay.BackgroundTransparency = 0.25
-NotificationsOverlay.BorderSizePixel = 0
-NotificationsOverlay.Size = UDim2.new(1, 0, 1, 0)
-NotificationsOverlay.Visible = false
-NotificationsOverlay.ZIndex = 99
-local NotificationsCorner = Instance.new("UICorner", NotificationsOverlay)
-	local NotificationsStroke = Instance.new("UIStroke", NotificationsOverlay)
-	NotificationsStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-	NotificationsStroke.Color = Theme.Stroke
-	NotificationsStroke.Thickness = 1.25
+	local SideBar = Instance.new("Frame", MainCanvas)
+	SideBar.Name = "SideBar"
+	SideBar.BackgroundColor3 = Theme.Secondary
+	SideBar.BackgroundTransparency = 0.35
+	SideBar.BorderSizePixel = 0
+	SideBar.Position = UDim2.new(0, 0, 0, 32)
+	SideBar.Size = UDim2.new(0, 136, 1, -32)
+
+	local SideBarDivider = Instance.new("Frame", SideBar)
+	SideBarDivider.BackgroundColor3 = Theme.Stroke
+	SideBarDivider.BorderSizePixel = 0
+	SideBarDivider.Position = UDim2.new(1, -1, 0, 0)
+	SideBarDivider.Size = UDim2.new(0, 1, 1, 0)
+
+	local SideBarButtons = Instance.new("ScrollingFrame", SideBar)
+	SideBarButtons.Name = "TabButtons"
+	SideBarButtons.Active = true
+	SideBarButtons.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	SideBarButtons.BackgroundTransparency = 1
+	SideBarButtons.BorderSizePixel = 0
+	SideBarButtons.CanvasSize = UDim2.new(0, 0, 0, 0)
+	SideBarButtons.ScrollBarThickness = 0
+	SideBarButtons.Size = UDim2.new(1, 0, 1, 0)
+
+	local SideBarPad = Instance.new("UIPadding", SideBarButtons)
+	SideBarPad.PaddingBottom = UDim.new(0, 8)
+	SideBarPad.PaddingLeft = UDim.new(0, 8)
+	SideBarPad.PaddingRight = UDim.new(0, 8)
+	SideBarPad.PaddingTop = UDim.new(0, 8)
+
+	local SideBarLayout = Instance.new("UIListLayout", SideBarButtons)
+	SideBarLayout.Padding = UDim.new(0, 5)
+	SideBarLayout.SortOrder = Enum.SortOrder.LayoutOrder
+
+	local TabContainer = Instance.new("Frame", MainCanvas)
+	TabContainer.Name = "TabContainer"
+	TabContainer.BackgroundTransparency = 1
+	TabContainer.BorderSizePixel = 0
+	TabContainer.ClipsDescendants = true
+	TabContainer.Position = UDim2.new(0, 136, 0, 32)
+	TabContainer.Size = UDim2.new(1, -136, 1, -32)
+
+	local TabPageLayout = Instance.new("UIPageLayout", TabContainer)
+	TabPageLayout.EasingDirection = Enum.EasingDirection.Out
+	TabPageLayout.EasingStyle = Enum.EasingStyle.Quint
+	TabPageLayout.GamepadInputEnabled = false
+	TabPageLayout.ScrollWheelInputEnabled = false
+	TabPageLayout.SortOrder = Enum.SortOrder.LayoutOrder
+	TabPageLayout.TouchInputEnabled = false
+	TabPageLayout.TweenTime = 0.25
+
+	local NotificationsOverlay = Instance.new("Frame", MainCanvas)
+	NotificationsOverlay.Name = "NotificationsOverlay"
+	NotificationsOverlay.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+	NotificationsOverlay.BackgroundTransparency = 0.45
+	NotificationsOverlay.BorderSizePixel = 0
+	NotificationsOverlay.Size = UDim2.new(1, 0, 1, 0)
+	NotificationsOverlay.Visible = false
+	NotificationsOverlay.ZIndex = 100
+
+	local NotificationsCorner = Instance.new("UICorner", NotificationsOverlay)
+	NotificationsCorner.CornerRadius = UDim.new(0, 8)
 
 	local NotificationCard = Instance.new("Frame", NotificationsOverlay)
 	NotificationCard.Name = "Card"
 	NotificationCard.AnchorPoint = Vector2.new(0.5, 0.5)
 	NotificationCard.BackgroundColor3 = Theme.Secondary
-	NotificationCard.BackgroundTransparency = 0.25
+	NotificationCard.BackgroundTransparency = 0.1
 	NotificationCard.BorderSizePixel = 0
 	NotificationCard.Position = UDim2.new(0.5, 0, 0.5, 0)
 	NotificationCard.Size = UDim2.new(0, 288, 0, 166)
+	NotificationCard.ZIndex = 102
 
 	local NotificationCardCorner = Instance.new("UICorner", NotificationCard)
+	NotificationCardCorner.CornerRadius = UDim.new(0, 8)
 
 	local NotificationCardStroke = Instance.new("UIStroke", NotificationCard)
 	NotificationCardStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
@@ -1060,219 +251,221 @@ local NotificationsCorner = Instance.new("UICorner", NotificationsOverlay)
 	NotificationTitle.Name = "Title"
 	NotificationTitle.AnchorPoint = Vector2.new(0.5, 0.5)
 	NotificationTitle.BackgroundTransparency = 1
-	NotificationTitle.BorderSizePixel = 0
-	NotificationTitle.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-	NotificationTitle.Position = UDim2.new(0, 144, 0, 27)
+	NotificationTitle.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.SemiBold, Enum.FontStyle.Normal)
+	NotificationTitle.Position = UDim2.new(0.5, 0, 0, 24)
 	NotificationTitle.RichText = true
-	NotificationTitle.Size = UDim2.new(0, 238, 0, 15)
+	NotificationTitle.Size = UDim2.new(1, -48, 0, 18)
 	NotificationTitle.Text = "Notification"
-	NotificationTitle.TextColor3 = Color3.fromRGB(240, 240, 240)
-	NotificationTitle.TextScaled = true
-	NotificationTitle.TextSize = 14
-	NotificationTitle.TextWrapped = true
+	NotificationTitle.TextColor3 = Color3.fromRGB(245, 245, 245)
+	NotificationTitle.TextSize = 15
 	NotificationTitle.ZIndex = 105
 
 	local NotificationDesc = Instance.new("TextLabel", NotificationCard)
 	NotificationDesc.Name = "Description"
 	NotificationDesc.AnchorPoint = Vector2.new(0.5, 0.5)
 	NotificationDesc.BackgroundTransparency = 1
-	NotificationDesc.BorderSizePixel = 0
-	NotificationDesc.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-	NotificationDesc.Position = UDim2.new(0, 144, 0, 78)
-	NotificationDesc.RichText = true
-	NotificationDesc.Size = UDim2.new(0, 244, 0, 70)
-	NotificationDesc.Text = ""
-	NotificationDesc.TextColor3 = Color3.fromRGB(200, 200, 200)
-	NotificationDesc.TextSize = 14
-	NotificationDesc.TextTransparency = 0.2
-	NotificationDesc.TextWrapped = true
-	NotificationDesc.TextYAlignment = Enum.TextYAlignment.Top
-	NotificationDesc.ZIndex = 105
-
-	local NotificationDuration = Instance.new("TextLabel", NotificationCard)
-	NotificationDuration.Name = "Duration"
-	NotificationDuration.AnchorPoint = Vector2.new(0.5, 0.5)
-	NotificationDuration.BackgroundTransparency = 1
-	NotificationDuration.BorderSizePixel = 0
-	NotificationDuration.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-	NotificationDuration.Position = UDim2.new(0, 270, 0, 17)
-	NotificationDuration.RichText = true
-	NotificationDuration.Size = UDim2.new(0, 21, 0, 15)
-	NotificationDuration.Text = "5"
-	NotificationDuration.TextColor3 = Color3.fromRGB(240, 240, 240)
-	NotificationDuration.TextSize = 14
-	NotificationDuration.TextWrapped = true
-	NotificationDuration.ZIndex = 105
-
-	local NotificationActions = Instance.new("ScrollingFrame", NotificationCard)
-	NotificationActions.Name = "Actions"
-	NotificationActions.Active = true
-	NotificationActions.AutomaticCanvasSize = Enum.AutomaticSize.X
-	NotificationActions.BackgroundTransparency = 1
-	NotificationActions.BorderSizePixel = 0
-	NotificationActions.CanvasSize = UDim2.new(0, 0, 0, 0)
-	NotificationActions.Position = UDim2.new(0.02969, 0, 0.76378, 0)
-	NotificationActions.ScrollBarThickness = 0
-	NotificationActions.ScrollingDirection = Enum.ScrollingDirection.X
-	NotificationActions.Size = UDim2.new(0, 268, 0, 22)
-	NotificationActions.ZIndex = 105
-
-	local NotificationActionsLayout = Instance.new("UIListLayout", NotificationActions)
-	NotificationActionsLayout.FillDirection = Enum.FillDirection.Horizontal
-	NotificationActionsLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-	NotificationActionsLayout.Padding = UDim.new(0, 5)
-	NotificationActionsLayout.SortOrder = Enum.SortOrder.LayoutOrder
-
-	local NotificationActionBtnTemplate = Instance.new("TextButton")
-	NotificationActionBtnTemplate.Name = "ActionButton"
-	NotificationActionBtnTemplate.AutoButtonColor = false
-	NotificationActionBtnTemplate.BackgroundColor3 = Theme.Accent
-	NotificationActionBtnTemplate.BackgroundTransparency = 0.15
-	NotificationActionBtnTemplate.BorderSizePixel = 0
-	NotificationActionBtnTemplate.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-	NotificationActionBtnTemplate.RichText = true
-	NotificationActionBtnTemplate.Size = UDim2.new(0, 80, 1, 0)
-	NotificationActionBtnTemplate.Text = "Confirm"
-	NotificationActionBtnTemplate.TextColor3 = Color3.fromRGB(255, 255, 255)
-	NotificationActionBtnTemplate.TextSize = 14
-	NotificationActionBtnTemplate.TextWrapped = true
-	NotificationActionBtnTemplate.ZIndex = 106
-
-	local ActionBtnCorner = Instance.new("UICorner", NotificationActionBtnTemplate)
-	ActionBtnCorner.CornerRadius = UDim.new(0, 6)
-
-	local function CreateBaseElement(titleText, descText, height)
-		local hasDesc = descText and descText ~= ""
-		local finalHeight = hasDesc and (height + 16) or height
-
-		local Holder = Instance.new("Frame")
-		Holder.Name = titleText
-		Holder.BackgroundColor3 = Theme.Element
-		Holder.BackgroundTransparency = 0.35
-		Holder.BorderSizePixel = 0
-		Holder.Size = UDim2.new(1, 0, 0, finalHeight)
-
-		local Corner = Instance.new("UICorner", Holder)
-		Corner.CornerRadius = UDim.new(0, 4)
-
-		local Stroke = Instance.new("UIStroke", Holder)
-		Stroke.Color = Theme.Stroke
-
-		local TitleLabel = Instance.new("TextLabel", Holder)
-		TitleLabel.Name = "Title"
-		TitleLabel.BackgroundTransparency = 1
-		TitleLabel.BorderSizePixel = 0
-		TitleLabel.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
-		TitleLabel.Position = hasDesc and UDim2.new(0, 12, 0, 6) or UDim2.new(0, 12, 0.5, -8)
-		TitleLabel.RichText = true
-		TitleLabel.Size = UDim2.new(0.65, 0, 0, 16)
-		TitleLabel.Text = titleText
-		TitleLabel.TextColor3 = Color3.fromRGB(240, 240, 240)
-		TitleLabel.TextSize = 14
-		TitleLabel.TextXAlignment = Enum.TextXAlignment.Left
-
-		local DescLabel = Instance.new("TextLabel", Holder)
-		DescLabel.Name = "Description"
-		DescLabel.BackgroundTransparency = 1
-		DescLabel.BorderSizePixel = 0
-		DescLabel.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
-		DescLabel.Position = UDim2.new(0, 12, 0, 24)
-		DescLabel.RichText = true
-		DescLabel.Size = UDim2.new(0.65, 0, 0, 14)
-		DescLabel.Text = descText or ""
-		DescLabel.TextColor3 = Color3.fromRGB(165, 165, 165)
-		DescLabel.TextSize = 12
-		DescLabel.TextXAlignment = Enum.TextXAlignment.Left
-		DescLabel.Visible = hasDesc
-
-		return Holder, TitleLabel, DescLabel, Stroke
-	end
-
-	MakeDraggable(MainCanvas)
-
-	local isMinimized = false
-	MinimizeButton.MouseButton1Click:Connect(function()
-		isMinimized = not isMinimized
-		local targetSize = isMinimized and UDim2.new(0, 514, 0, 32) or UDim2.new(0, 514, 0, 339)
-		TweenService:Create(MainCanvas, TweenInfo.new(0.25, Enum.EasingStyle.Quint), { Size = targetSize }):Play()
-	end)
-
-	UserInputService.InputBegan:Connect(function(input, gameProcessed)
-		if not gameProcessed and input.KeyCode == ToggleKey then
-			MainCanvas.Visible = not MainCanvas.Visible
-		end
-	end)
-
-	local WindowObj = {}
-	local FirstTabCreated = false
-
-	function WindowObj:Tab(tabName, iconId)
-		tabName = tabName or "Tab"
-
-		local TabButton = SideBarButtonTemplate:Clone()
-		TabButton.Name = tabName
-		TabButton.Title.Text = tabName
-		if iconId then
-			TabButton.Icon.Image = typeof(iconId) == "number" and ("rbxassetid://" .. tostring(iconId)) or tostring(iconId)
-		end
-		TabButton.Parent = SideBarButtons
-
-		local TabPage = TabPageTemplate:Clone()
-		TabPage.Name = tabName
-		TabPage.Parent = TabContainer
-
-		if not FirstTabCreated then
-			FirstTabCreated = true
-			TabPageLayout:JumpTo(TabPage)
-		end
-
-		TabButton.MouseButton1Click:Connect(function()
-			TabPageLayout:JumpTo(TabPage)
-		end)
-
-		local TabObj = {}
-
-		function TabObj:Section(secOptions)
-			secOptions = type(secOptions) == "string" and { title = secOptions } or (secOptions or {})
-			local TitleText = GetOption(secOptions, { "title", "Title", "Name" }, "Section")
-			local DescText = GetOption(secOptions, { "description", "Description", "Content" }, "")
-			local hasDesc = DescText ~= ""
-
-			local SecFrame = Instance.new("Frame", TabPage)
-			SecFrame.Name = TitleText
-			SecFrame.BackgroundTransparency = 1
-			SecFrame.BorderSizePixel = 0
-			SecFrame.Size = UDim2.new(1, 0, 0, hasDesc and 36 or 22)
-
-			local SecTitle = Instance.new("TextLabel", SecFrame)
-			SecTitle.BackgroundTransparency = 1
-			SecTitle.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
-			SecTitle.Position = UDim2.new(0, 4, 0, 2)
-			SecTitle.RichText = true
-			SecTitle.Size = UDim2.new(1, -8, 0, 16)
-			SecTitle.Text = TitleText
-			SecTitle.TextColor3 = Theme.Accent
-			SecTitle.TextSize = 13
-			SecTitle.TextXAlignment = Enum.TextXAlignment.Left
-
-			local SecDesc = Instance.new("TextLabel", SecFrame)
-			SecDesc.BackgroundTransparency = 1
-			SecDesc.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
-			SecDesc.Position = UDim2.new(0, 4, 0, 18)
-			SecDesc.RichText = true
-			SecDesc.Size = UDim2.new(1, -8, 0, 14)
-			SecDesc.Text = DescText
-			SecDesc.TextColor3 = Color3.fromRGB(150, 150, 150)
-			SecDesc.TextSize = 11
-			SecDesc.TextXAlignment = Enum.TextXAlignment.Left
-			SecDesc.Visible = hasDesc
-
-			local SecObj = {}
-			function SecObj:Set(newTitle, newDesc)
-				if newTitle then SecTitle.Text = newTitle end
-				if newDesc then
-					SecDesc.Text = newDesc
-					SecDesc.Visible = newDesc ~= ""
+    NotificationDesc.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
+NotificationDesc.Position = UDim2.new(0.5, 0, 0, 78)
+NotificationDesc.RichText = true
+NotificationDesc.Size = UDim2.new(1, -32, 0, 72)
+NotificationDesc.Text = ""
+NotificationDesc.TextColor3 = Color3.fromRGB(205, 205, 205)
+NotificationDesc.TextSize = 13
+NotificationDesc.TextWrapped = true
+NotificationDesc.TextYAlignment = Enum.TextYAlignment.Top
+NotificationDesc.ZIndex = 105
+local NotificationDuration = Instance.new("TextLabel", NotificationCard)
+NotificationDuration.Name = "Duration"
+NotificationDuration.AnchorPoint = Vector2.new(1, 0)
+NotificationDuration.BackgroundTransparency = 1
+NotificationDuration.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
+NotificationDuration.Position = UDim2.new(1, -10, 0, 10)
+NotificationDuration.Size = UDim2.new(0, 24, 0, 16)
+NotificationDuration.Text = "5"
+NotificationDuration.TextColor3 = Theme.Accent
+NotificationDuration.TextSize = 13
+NotificationDuration.ZIndex = 105
+local NotificationActions = Instance.new("ScrollingFrame", NotificationCard)
+NotificationActions.Name = "Actions"
+NotificationActions.Active = true
+NotificationActions.AutomaticCanvasSize = Enum.AutomaticSize.X
+NotificationActions.BackgroundTransparency = 1
+NotificationActions.BorderSizePixel = 0
+NotificationActions.CanvasSize = UDim2.new(0, 0, 0, 0)
+NotificationActions.Position = UDim2.new(0, 10, 1, -34)
+NotificationActions.ScrollBarThickness = 0
+NotificationActions.ScrollingDirection = Enum.ScrollingDirection.X
+NotificationActions.Size = UDim2.new(1, -20, 0, 24)
+NotificationActions.ZIndex = 105
+local NotificationActionsLayout = Instance.new("UIListLayout", NotificationActions)
+NotificationActionsLayout.FillDirection = Enum.FillDirection.Horizontal
+NotificationActionsLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+NotificationActionsLayout.Padding = UDim.new(0, 6)
+NotificationActionsLayout.SortOrder = Enum.SortOrder.LayoutOrder
+local function CreateBaseElement(titleText, descText, height)
+local hasDesc = descText and descText ~= ""
+local finalHeight = hasDesc and (height + 16) or height
+local Holder = Instance.new("Frame")
+Holder.Name = titleText
+Holder.BackgroundColor3 = Theme.Element
+Holder.BackgroundTransparency = 0.25
+Holder.BorderSizePixel = 0
+Holder.Size = UDim2.new(1, 0, 0, finalHeight)
+local Corner = Instance.new("UICorner", Holder)
+Corner.CornerRadius = UDim.new(0, 5)
+local Stroke = Instance.new("UIStroke", Holder)
+Stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+Stroke.Color = Theme.Stroke
+Stroke.Thickness = 1
+local TitleLabel = Instance.new("TextLabel", Holder)
+TitleLabel.Name = "Title"
+TitleLabel.BackgroundTransparency = 1
+TitleLabel.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
+TitleLabel.Position = hasDesc and UDim2.new(0, 12, 0, 6) or UDim2.new(0, 12, 0.5, -8)
+TitleLabel.RichText = true
+TitleLabel.Size = UDim2.new(0.62, 0, 0, 16)
+TitleLabel.Text = titleText
+TitleLabel.TextColor3 = Color3.fromRGB(240, 240, 240)
+TitleLabel.TextSize = 14
+TitleLabel.TextXAlignment = Enum.TextXAlignment.Left
+local DescLabel = Instance.new("TextLabel", Holder)
+DescLabel.Name = "Description"
+DescLabel.BackgroundTransparency = 1
+DescLabel.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
+DescLabel.Position = UDim2.new(0, 12, 0, 24)
+DescLabel.RichText = true
+DescLabel.Size = UDim2.new(0.62, 0, 0, 14)
+DescLabel.Text = descText or ""
+DescLabel.TextColor3 = Color3.fromRGB(165, 165, 165)
+DescLabel.TextSize = 12
+DescLabel.TextXAlignment = Enum.TextXAlignment.Left
+DescLabel.Visible = hasDesc
+return Holder, TitleLabel, DescLabel, Stroke
+end
+MakeDraggable(TopBar, MainCanvas)
+local isMinimized = false
+MinimizeButton.MouseButton1Click:Connect(function()
+isMinimized = not isMinimized
+MinimizeButton.Text = isMinimized and "+" or "-"
+local targetSize = isMinimized and UDim2.new(0, 514, 0, 32) or UDim2.new(0, 514, 0, 339)
+TweenService:Create(MainCanvas, TweenInfo.new(0.25, Enum.EasingStyle.Quint), { Size = targetSize }):Play()
+end)
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+if not gameProcessed and input.KeyCode == ToggleKey then
+MainCanvas.Visible = not MainCanvas.Visible
+end
+end)
+local WindowObj = {}
+local TabButtonsList = {}
+local FirstTabCreated = false
+function WindowObj:Tab(tabName, iconId)
+tabName = tabName or "Tab"
+local TabButton = Instance.new("TextButton", SideBarButtons)
+TabButton.Name = tabName
+TabButton.AutoButtonColor = false
+TabButton.BackgroundColor3 = Theme.Element
+TabButton.BackgroundTransparency = 0.65
+TabButton.BorderSizePixel = 0
+TabButton.Size = UDim2.new(1, 0, 0, 30)
+TabButton.Text = ""
+local TabBtnCorner = Instance.new("UICorner", TabButton)
+TabBtnCorner.CornerRadius = UDim.new(0, 5)
+local TabBtnStroke = Instance.new("UIStroke", TabButton)
+TabBtnStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+TabBtnStroke.Color = Theme.Stroke
+TabBtnStroke.Transparency = 0.6
+local hasIcon = iconId ~= nil and iconId ~= ""
+local TabIcon = Instance.new("ImageLabel", TabButton)
+TabIcon.Name = "Icon"
+TabIcon.AnchorPoint = Vector2.new(0, 0.5)
+TabIcon.BackgroundTransparency = 1
+TabIcon.Image = hasIcon and (typeof(iconId) == "number" and ("rbxassetid://" .. tostring(iconId)) or tostring(iconId)) or ""
+TabIcon.ImageColor3 = Color3.fromRGB(220, 220, 220)
+TabIcon.Position = UDim2.new(0, 8, 0.5, 0)
+TabIcon.Size = UDim2.new(0, 16, 0, 16)
+TabIcon.Visible = hasIcon
+local TabTitle = Instance.new("TextLabel", TabButton)
+TabTitle.Name = "Title"
+TabTitle.BackgroundTransparency = 1
+TabTitle.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
+TabTitle.Position = UDim2.new(0, hasIcon and 30 or 10, 0, 0)
+TabTitle.Size = UDim2.new(1, hasIcon and -36 or -16, 1, 0)
+TabTitle.Text = tabName
+TabTitle.TextColor3 = Color3.fromRGB(210, 210, 210)
+TabTitle.TextSize = 13
+TabTitle.TextTruncate = Enum.TextTruncate.AtEnd
+TabTitle.TextXAlignment = Enum.TextXAlignment.Left
+local TabPage = Instance.new("ScrollingFrame", TabContainer)
+TabPage.Name = tabName
+TabPage.Active = true
+TabPage.AutomaticCanvasSize = Enum.AutomaticSize.Y
+TabPage.BackgroundTransparency = 1
+TabPage.BorderSizePixel = 0
+TabPage.CanvasSize = UDim2.new(0, 0, 0, 0)
+TabPage.ScrollBarImageColor3 = Theme.Accent
+TabPage.ScrollBarThickness = 3
+TabPage.Size = UDim2.new(1, 0, 1, 0)
+local PagePad = Instance.new("UIPadding", TabPage)
+PagePad.PaddingBottom = UDim.new(0, 10)
+PagePad.PaddingLeft = UDim.new(0, 10)
+PagePad.PaddingRight = UDim.new(0, 10)
+PagePad.PaddingTop = UDim.new(0, 10)
+local PageLayout = Instance.new("UIListLayout", TabPage)
+PageLayout.Padding = UDim.new(0, 6)
+PageLayout.SortOrder = Enum.SortOrder.LayoutOrder
+local function SelectThisTab()
+for _, btn in ipairs(TabButtonsList) do
+TweenService:Create(btn.Button, TweenInfo.new(0.2), { BackgroundTransparency = 0.65, BackgroundColor3 = Theme.Element }):Play()
+TweenService:Create(btn.Label, TweenInfo.new(0.2), { TextColor3 = Color3.fromRGB(200, 200, 200) }):Play()
+end
+TweenService:Create(TabButton, TweenInfo.new(0.2), { BackgroundTransparency = 0.15, BackgroundColor3 = Theme.Accent }):Play()
+TweenService:Create(TabTitle, TweenInfo.new(0.2), { TextColor3 = Color3.fromRGB(255, 255, 255) }):Play()
+TabPageLayout:JumpTo(TabPage)
+end
+table.insert(TabButtonsList, { Button = TabButton, Label = TabTitle })
+if not FirstTabCreated then
+FirstTabCreated = true
+SelectThisTab()
+end
+TabButton.MouseButton1Click:Connect(SelectThisTab)
+local TabObj = {}
+function TabObj:Section(secOptions)
+secOptions = type(secOptions) == "string" and { title = secOptions } or (secOptions or {})
+local TitleText = GetOption(secOptions, { "title", "Title", "Name" }, "Section")
+local DescText = GetOption(secOptions, { "description", "Description", "Content" }, "")
+local hasDesc = DescText ~= ""
+local SecFrame = Instance.new("Frame", TabPage)
+SecFrame.Name = TitleText
+SecFrame.BackgroundTransparency = 1
+SecFrame.BorderSizePixel = 0
+SecFrame.Size = UDim2.new(1, 0, 0, hasDesc and 36 or 22)
+local SecTitle = Instance.new("TextLabel", SecFrame)
+SecTitle.BackgroundTransparency = 1
+SecTitle.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Bold, Enum.FontStyle.Normal)
+SecTitle.Position = UDim2.new(0, 2, 0, 2)
+SecTitle.RichText = true
+SecTitle.Size = UDim2.new(1, -4, 0, 16)
+SecTitle.Text = TitleText
+SecTitle.TextColor3 = Theme.Accent
+SecTitle.TextSize = 13
+SecTitle.TextXAlignment = Enum.TextXAlignment.Left
+local SecDesc = Instance.new("TextLabel", SecFrame)
+SecDesc.BackgroundTransparency = 1
+SecDesc.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Regular, Enum.FontStyle.Normal)
+SecDesc.Position = UDim2.new(0, 2, 0, 18)
+SecDesc.RichText = true
+SecDesc.Size = UDim2.new(1, -4, 0, 14)
+SecDesc.Text = DescText
+SecDesc.TextColor3 = Color3.fromRGB(155, 155, 155)
+SecDesc.TextSize = 11
+SecDesc.TextXAlignment = Enum.TextXAlignment.Left
+SecDesc.Visible = hasDesc
+local SecObj = {}
+function SecObj:Set(newTitle, newDesc)
+if newTitle then SecTitle.Text = newTitle end
+if newDesc ~= nil then
+SecDesc.Text = newDesc
+SecDesc.Visible = newDesc ~= ""
 SecFrame.Size = UDim2.new(1, 0, 0, newDesc ~= "" and 36 or 22)
 end
 end
@@ -1286,12 +479,13 @@ local ParaFrame = Instance.new("Frame", TabPage)
 ParaFrame.Name = TitleText
 ParaFrame.AutomaticSize = Enum.AutomaticSize.Y
 ParaFrame.BackgroundColor3 = Theme.Element
-ParaFrame.BackgroundTransparency = 0.35
+ParaFrame.BackgroundTransparency = 0.25
 ParaFrame.BorderSizePixel = 0
 ParaFrame.Size = UDim2.new(1, 0, 0, 42)
 local Corner = Instance.new("UICorner", ParaFrame)
-Corner.CornerRadius = UDim.new(0, 4)
+Corner.CornerRadius = UDim.new(0, 5)
 local Stroke = Instance.new("UIStroke", ParaFrame)
+Stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 Stroke.Color = Theme.Stroke
 local Pad = Instance.new("UIPadding", ParaFrame)
 Pad.PaddingBottom = UDim.new(0, 8)
@@ -1324,7 +518,9 @@ ParaDesc.TextXAlignment = Enum.TextXAlignment.Left
 local ParaObj = {}
 function ParaObj:Set(newOpts)
 if type(newOpts) == "table" then
-if newOpts.title or newOpts.Title then ParaTitle.Text = newOpts.title or newOpts.Title end
+if newOpts.title or newOpts.Title then
+ParaTitle.Text = newOpts.title or newOpts.Title
+end
 if newOpts.description or newOpts.Description or newOpts.Content then
 ParaDesc.Text = newOpts.description or newOpts.Description or newOpts.Content
 end
@@ -1339,18 +535,19 @@ local DescText = GetOption(btnOptions, { "description", "Description" }, "")
 local Callback = GetOption(btnOptions, { "callback", "Callback" }, function() end)
 local Holder, TitleLabel, DescLabel = CreateBaseElement(TitleText, DescText, 35)
 Holder.Parent = TabPage
-local Icon = Instance.new("ImageLabel", Holder)
-Icon.Name = "Icon"
-Icon.AnchorPoint = Vector2.new(1, 0.5)
-Icon.BackgroundTransparency = 1
-Icon.Image = "rbxassetid://11432848110"
-Icon.ImageColor3 = Theme.Accent
-Icon.ImageTransparency = 0.25
-Icon.Position = UDim2.new(1, -12, 0.5, 0)
-Icon.ScaleType = Enum.ScaleType.Fit
-Icon.Size = UDim2.new(0, 18, 0, 18)
+local Badge = Instance.new("TextLabel", Holder)
+Badge.AnchorPoint = Vector2.new(1, 0.5)
+Badge.BackgroundColor3 = Theme.Secondary
+Badge.BorderSizePixel = 0
+Badge.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
+Badge.Position = UDim2.new(1, -12, 0.5, 0)
+Badge.Size = UDim2.new(0, 54, 0, 20)
+Badge.Text = "Run"
+Badge.TextColor3 = Theme.Accent
+Badge.TextSize = 11
+local BadgeCorner = Instance.new("UICorner", Badge)
+BadgeCorner.CornerRadius = UDim.new(0, 4)
 local Interact = Instance.new("TextButton", Holder)
-Interact.Name = "Interact"
 Interact.BackgroundTransparency = 1
 Interact.Size = UDim2.new(1, 0, 1, 0)
 Interact.Text = ""
@@ -1365,7 +562,7 @@ end)
 local ButtonObj = {}
 function ButtonObj:Set(newTitle, newDesc)
 if newTitle then TitleLabel.Text = newTitle end
-if newDesc then
+if newDesc ~= nil then
 DescLabel.Text = newDesc
 DescLabel.Visible = newDesc ~= ""
 end
@@ -1427,9 +624,11 @@ sldOptions = sldOptions or {}
 local TitleText = GetOption(sldOptions, { "title", "Title", "Name" }, "Slider")
 local DescText = GetOption(sldOptions, { "description", "Description" }, "")
 local Range = GetOption(sldOptions, { "range", "Range" }, { 0, 100 })
+local MinVal = Range[1] or 0
+local MaxVal = Range[2] or 100
 local Increment = GetOption(sldOptions, { "increment", "Increment" }, 1)
 local Suffix = GetOption(sldOptions, { "suffix", "Suffix" }, "")
-local CurrentValue = GetOption(sldOptions, { "default", "Default", "CurrentValue" }, Range[1])
+local CurrentValue = GetOption(sldOptions, { "default", "Default", "CurrentValue" }, MinVal)
 local Callback = GetOption(sldOptions, { "callback", "Callback" }, function() end)
 local Holder, TitleLabel, DescLabel = CreateBaseElement(TitleText, DescText, 46)
 Holder.Parent = TabPage
@@ -1454,7 +653,7 @@ TrackCorner.CornerRadius = UDim.new(1, 0)
 local Fill = Instance.new("Frame", Track)
 Fill.BackgroundColor3 = Theme.Accent
 Fill.BorderSizePixel = 0
-local initPercent = math.clamp((CurrentValue - Range[1]) / math.max(Range[2] - Range[1], 0.001), 0, 1)
+local initPercent = math.clamp((CurrentValue - MinVal) / math.max(MaxVal - MinVal, 0.001), 0, 1)
 Fill.Size = UDim2.new(initPercent, 0, 1, 0)
 local FillCorner = Instance.new("UICorner", Fill)
 FillCorner.CornerRadius = UDim.new(1, 0)
@@ -1467,20 +666,20 @@ Interact.ZIndex = 5
 local sliding = false
 local function SetSliderValue(val)
 local snapped = math.floor((val / Increment) + 0.5) * Increment
-CurrentValue = math.clamp(snapped, Range[1], Range[2])
+CurrentValue = math.clamp(snapped, MinVal, MaxVal)
 if Increment >= 1 then
 CurrentValue = math.floor(CurrentValue + 0.5)
 else
 CurrentValue = tonumber(string.format("%.2f", CurrentValue))
 end
-local pct = math.clamp((CurrentValue - Range[1]) / math.max(Range[2] - Range[1], 0.001), 0, 1)
+local pct = math.clamp((CurrentValue - MinVal) / math.max(MaxVal - MinVal, 0.001), 0, 1)
 Fill.Size = UDim2.new(pct, 0, 1, 0)
 ValueLabel.Text = tostring(CurrentValue) .. Suffix
 task.spawn(Callback, CurrentValue)
 end
 local function UpdateFromInput(input)
 local relX = math.clamp((input.Position.X - Track.AbsolutePosition.X) / Track.AbsoluteSize.X, 0, 1)
-local rawVal = Range[1] + (Range[2] - Range[1]) * relX
+local rawVal = MinVal + (MaxVal - MinVal) * relX
 SetSliderValue(rawVal)
 end
 Interact.InputBegan:Connect(function(input)
@@ -1820,10 +1019,20 @@ child:Destroy()
 end
 end
 for _, actionData in ipairs(Actions) do
-local ActionBtn = NotificationActionBtnTemplate:Clone()
+local ActionBtn = Instance.new("TextButton", NotificationActions)
 ActionBtn.Name = actionData.title or actionData.Name or "Action"
+ActionBtn.AutoButtonColor = false
+ActionBtn.BackgroundColor3 = Theme.Accent
+ActionBtn.BackgroundTransparency = 0.15
+ActionBtn.BorderSizePixel = 0
+ActionBtn.FontFace = Font.new("rbxassetid://12187365364", Enum.FontWeight.Medium, Enum.FontStyle.Normal)
+ActionBtn.Size = UDim2.new(0, 82, 1, 0)
 ActionBtn.Text = actionData.title or actionData.Name or "Action"
-ActionBtn.Parent = NotificationActions
+ActionBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+ActionBtn.TextSize = 13
+ActionBtn.ZIndex = 106
+local BtnCorner = Instance.new("UICorner", ActionBtn)
+BtnCorner.CornerRadius = UDim.new(0, 5)
 ActionBtn.MouseButton1Click:Connect(function()
 local cb = actionData.callback or actionData.Callback
 if cb then
