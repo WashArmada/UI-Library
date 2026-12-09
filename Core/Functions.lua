@@ -257,7 +257,7 @@ function Library:Window(options)
 	ProfileImage.ClipsDescendants = true
 	ProfileImage.Image = "rbxassetid://76226523669996"
 	ProfileImage.Position = UDim2.new(1, -10, 0, 5)
-ProfileImage.ScaleType = Enum.ScaleType.Fit
+    ProfileImage.ScaleType = Enum.ScaleType.Fit
 ProfileImage.Size = UDim2.new(0, 20, 0, 20)
 task.spawn(function()
 if LocalPlayer then
@@ -396,8 +396,8 @@ SideBarButtonsPadding.PaddingLeft = UDim.new(0, 12)
 local SideBarButtonsLayout = Instance.new("UIListLayout", SideBarButtons)
 SideBarButtonsLayout.Padding = UDim.new(0, 15)
 SideBarButtonsLayout.SortOrder = Enum.SortOrder.LayoutOrder
-local SideBarButtonTemplate = Instance.new("TextButton", SideBarButtons)
-SideBarButtonTemplate.Name = "Template"
+local SideBarButtonTemplate = Instance.new("TextButton")
+SideBarButtonTemplate.Name = "TabButton"
 SideBarButtonTemplate.Active = false
 SideBarButtonTemplate.BackgroundColor3 = Color3.fromRGB(22, 22, 22)
 SideBarButtonTemplate.BorderSizePixel = 0
@@ -406,7 +406,6 @@ SideBarButtonTemplate.RichText = true
 SideBarButtonTemplate.Selectable = false
 SideBarButtonTemplate.Size = UDim2.new(0, 30, 0, 30)
 SideBarButtonTemplate.TextTransparency = 1
-SideBarButtonTemplate.Visible = false
 local SideBarBtnCorner = Instance.new("UICorner", SideBarButtonTemplate)
 SideBarBtnCorner.CornerRadius = UDim.new(0, 5)
 local SideBarBtnLabel = Instance.new("TextLabel", SideBarButtonTemplate)
@@ -482,8 +481,8 @@ TabPageLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 TabPageLayout.SortOrder = Enum.SortOrder.LayoutOrder
 TabPageLayout.TweenTime = 0.25
 TabPageLayout.VerticalAlignment = Enum.VerticalAlignment.Center
-local TabPageTemplate = Instance.new("ScrollingFrame", TabContainer)
-TabPageTemplate.Name = "Template"
+local TabPageTemplate = Instance.new("ScrollingFrame")
+TabPageTemplate.Name = "TabPage"
 TabPageTemplate.Active = true
 TabPageTemplate.AnchorPoint = Vector2.new(0.5, 0.5)
 TabPageTemplate.AutomaticCanvasSize = Enum.AutomaticSize.Y
@@ -495,7 +494,6 @@ TabPageTemplate.ScrollBarImageColor3 = Color3.fromRGB(148, 148, 148)
 TabPageTemplate.ScrollBarImageTransparency = 0.25
 TabPageTemplate.ScrollBarThickness = 1
 TabPageTemplate.Size = UDim2.new(1, 0, 1, 0)
-TabPageTemplate.Visible = false
 local TabPageLayoutList = Instance.new("UIListLayout", TabPageTemplate)
 TabPageLayoutList.HorizontalAlignment = Enum.HorizontalAlignment.Center
 TabPageLayoutList.Padding = UDim.new(0, 6)
@@ -505,13 +503,12 @@ TabPagePadding.PaddingBottom = UDim.new(0, 8)
 TabPagePadding.PaddingLeft = UDim.new(0, 5)
 TabPagePadding.PaddingRight = UDim.new(0, 5)
 TabPagePadding.PaddingTop = UDim.new(0, 8)
-local ButtonTemplate = Instance.new("Frame", TabPageTemplate)
-ButtonTemplate.Name = "ButtonTemplate"
+local ButtonTemplate = Instance.new("Frame")
+ButtonTemplate.Name = "Button"
 ButtonTemplate.BackgroundColor3 = Color3.fromRGB(22, 22, 22)
 ButtonTemplate.BackgroundTransparency = 0.5
 ButtonTemplate.BorderSizePixel = 0
 ButtonTemplate.Size = UDim2.new(1, 0, 0, 35)
-ButtonTemplate.Visible = false
 local ButtonCorner = Instance.new("UICorner", ButtonTemplate)
 ButtonCorner.CornerRadius = UDim.new(0, 4)
 local ButtonStroke = Instance.new("UIStroke", ButtonTemplate)
@@ -569,7 +566,7 @@ NotificationsStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 NotificationsStroke.Color = Color3.fromRGB(60, 60, 60)
 NotificationsStroke.Thickness = 1.25
 local NotificationCard = Instance.new("Frame", NotificationsOverlay)
-NotificationCard.Name = "Template"
+NotificationCard.Name = "Card"
 NotificationCard.AnchorPoint = Vector2.new(0.5, 0.5)
 NotificationCard.BackgroundColor3 = Color3.fromRGB(16, 16, 16)
 NotificationCard.BackgroundTransparency = 0.5
@@ -638,8 +635,13 @@ NotificationActions.ScrollBarThickness = 0
 NotificationActions.ScrollingDirection = Enum.ScrollingDirection.X
 NotificationActions.Size = UDim2.new(0, 268, 0, 22)
 NotificationActions.ZIndex = 105
-local NotificationActionBtnTemplate = Instance.new("TextButton", NotificationActions)
-NotificationActionBtnTemplate.Name = "ButtonTemplate"
+local NotificationActionsLayout = Instance.new("UIListLayout", NotificationActions)
+NotificationActionsLayout.FillDirection = Enum.FillDirection.Horizontal
+NotificationActionsLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+NotificationActionsLayout.Padding = UDim.new(0, 5)
+NotificationActionsLayout.SortOrder = Enum.SortOrder.LayoutOrder
+local NotificationActionBtnTemplate = Instance.new("TextButton")
+NotificationActionBtnTemplate.Name = "ActionButton"
 NotificationActionBtnTemplate.AutoButtonColor = false
 NotificationActionBtnTemplate.BackgroundColor3 = Color3.fromRGB(230, 230, 230)
 NotificationActionBtnTemplate.BackgroundTransparency = 0.2
@@ -652,14 +654,8 @@ NotificationActionBtnTemplate.TextColor3 = Color3.fromRGB(0, 0, 0)
 NotificationActionBtnTemplate.TextSize = 14
 NotificationActionBtnTemplate.TextWrapped = true
 NotificationActionBtnTemplate.ZIndex = 106
-NotificationActionBtnTemplate.Visible = false
 local ActionBtnCorner = Instance.new("UICorner", NotificationActionBtnTemplate)
 ActionBtnCorner.CornerRadius = UDim.new(0, 6)
-local NotificationActionsLayout = Instance.new("UIListLayout", NotificationActions)
-NotificationActionsLayout.FillDirection = Enum.FillDirection.Horizontal
-NotificationActionsLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-NotificationActionsLayout.Padding = UDim.new(0, 5)
-NotificationActionsLayout.SortOrder = Enum.SortOrder.LayoutOrder
 MakeDraggable(MainCanvas)
 local isMinimized = false
 MinimizeButton.MouseButton1Click:Connect(function()
@@ -677,15 +673,9 @@ TabButton.Title.Text = tabName
 if iconId then
 TabButton.Icon.Image = typeof(iconId) == "number" and ("rbxassetid://" .. tostring(iconId)) or tostring(iconId)
 end
-TabButton.Visible = true
 TabButton.Parent = SideBarButtons
 local TabPage = TabPageTemplate:Clone()
 TabPage.Name = tabName
-local clonedBtnTemplate = TabPage:FindFirstChild("ButtonTemplate")
-if clonedBtnTemplate then
-clonedBtnTemplate:Destroy()
-end
-TabPage.Visible = true
 TabPage.Parent = TabContainer
 if not FirstTabCreated then
 FirstTabCreated = true
@@ -702,7 +692,6 @@ local Callback = GetOption(btnOptions, "Callback", function() end)
 local NewButton = ButtonTemplate:Clone()
 NewButton.Name = Name
 NewButton.Title.Text = Name
-NewButton.Visible = true
 NewButton.Parent = TabPage
 NewButton.Interact.MouseButton1Click:Connect(function()
 task.spawn(Callback)
@@ -725,7 +714,7 @@ NotificationTitle.Text = NotifyTitle
 NotificationDesc.Text = NotifyContent
 NotificationDuration.Text = tostring(Duration)
 for _, child in ipairs(NotificationActions:GetChildren()) do
-if child:IsA("TextButton") and child ~= NotificationActionBtnTemplate then
+if child:IsA("TextButton") then
 child:Destroy()
 end
 end
@@ -733,7 +722,6 @@ for _, actionData in ipairs(Actions) do
 local ActionBtn = NotificationActionBtnTemplate:Clone()
 ActionBtn.Name = actionData.Name or "Action"
 ActionBtn.Text = actionData.Name or "Action"
-ActionBtn.Visible = true
 ActionBtn.Parent = NotificationActions
 ActionBtn.MouseButton1Click:Connect(function()
 if actionData.Callback then
