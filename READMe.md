@@ -8,4 +8,4 @@ local Window = Library:Window({
     theme = "Indigo", -- theme
     keybind = Enum.KeyCode.U --  to open or close
 })
-l
+```
