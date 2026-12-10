@@ -7,4 +7,4 @@ local Window = Library:Window({
     description = "Made by care and precision.", -- your desc
     theme = "Indigo", -- theme
     keybind = Enum.KeyCode.U --  to open or close
-})```
+})
