@@ -1,1 +1,10 @@
 # Docs for Shell Usage
+### Windows: 
+```lua
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/WashArmada/UI-Library/refs/heads/main/Core/Functions.lua"))() --loads the external library
+local Window = Library:Window({
+    title = "Washiez Cheat Hub", -- title
+    description = "Made by care and precision.", -- your desc
+    theme = "Indigo", -- theme
+    keybind = Enum.KeyCode.U --  to open or close
+})```
