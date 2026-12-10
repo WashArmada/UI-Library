@@ -9,3 +9,17 @@ local Window = Library:Window({
     keybind = Enum.KeyCode.U --  to open or close
 })
 ```
+### Tabs: 
+```lua
+local Tab = Window:Tab("Name", "rbxassetid://IconIdHere")
+```
+
+### Buttons: 
+```lua
+local Button = Tab:Button({
+  title = "whatever name you need for the button"
+  callback = function()
+     -- ur code when clicking the button
+  end
+})
+```
