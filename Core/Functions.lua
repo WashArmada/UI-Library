@@ -393,7 +393,7 @@ function Library:Window(options)
     SideBarLogo.Name = "Icon"
     SideBarLogo.BackgroundTransparency = 1
     SideBarLogo.BorderSizePixel = 0
-    SideBarLogo.Image = "rbxassetid://74009200286959"
+    SideBarLogo.Image = "rbxassetid://125864262583458"
     SideBarLogo.Position = UDim2.new(0, -2, 0, -5)
     SideBarLogo.Size = UDim2.new(0, 57, 0, 63)
     local SideBarNameText = Instance.new("TextLabel", SideBar)
